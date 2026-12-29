@@ -373,20 +373,6 @@ mindmap
 
 ---
 
-## `$ wakatime --weekly`
-
-<!--START_SECTION:waka-->
-```text
-Java         8 hrs 45 mins   ███████████░░░░░░░░░░   45.2%
-Python       5 hrs 20 mins   ███████░░░░░░░░░░░░░░   27.6%
-JavaScript   3 hrs 15 mins   ████░░░░░░░░░░░░░░░░░   16.8%
-SQL          1 hr 30 mins    ██░░░░░░░░░░░░░░░░░░░    7.8%
-Others       0 hrs 30 mins   █░░░░░░░░░░░░░░░░░░░░    2.6%
-```
-<!--END_SECTION:waka-->
-
----
-
 ## `$ cat skills.yaml`
 
 <table>
@@ -525,7 +511,7 @@ graph LR
 
 ---
 
-## `$ cat 2026_goals.todo`
+## `$ cat 2027_goals.todo`
 
 | goal | progress | status |
 |:---|:---|:---|
