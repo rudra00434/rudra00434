@@ -9,24 +9,6 @@
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,100:000000&height=180&section=header&text=RUDRANIL%20GOSWAMI&fontSize=52&fontColor=39FF14&fontAlignY=45&animation=fadeIn" />
 </div>
 
-<div align="center">
-
-```text
-        ██████╗ ██╗   ██╗██████╗ ██████╗  █████╗
-        ██╔══██╗██║   ██║██╔══██╗██╔══██╗██╔══██╗
-        ██████╔╝██║   ██║██║  ██║██████╔╝███████║
-        ██╔══██╗██║   ██║██║  ██║██╔══██╗██╔══██║
-        ██║  ██║╚██████╔╝██████╔╝██║  ██║██║  ██║
-        ╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝
-              ╲        ╲        ╲
-               ╲________╲________╲
-        ┌──────────────────────────────────┐
-        │  FULL-STACK  ×  GENAI ENGINEER  │
-        │  Java • Python • React • Django │
-        │  FastAPI • PostgreSQL • Redis   │
-        └──────────────────────────────────┘
-```
-</div>
 
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=39FF14&background=000000&center=true&vCenter=true&width=650&lines=%3E+full+stack+developer+%26+ai+engineer_;%3E+java+%7C+python+%7C+django+%7C+react_;%3E+building+scalable+systems...+_;%3E+always_learning%3D%3Dtrue_;%3E+status%3A+online+%F0%9F%9F%A2)](https://git.io/typing-svg)
 
