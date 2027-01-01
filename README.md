@@ -1,8 +1,14 @@
 <div align="center">
+  <a href="https://rudra00434.github.io/rudra00434/">
+    <img src="./hero-3d.svg" width="100%" alt="Rudranil Goswami: 3D project orbit">
+  </a>
+</div>
+
+<div align="center">
   <img
     src="./profile-3d-contrib/profile-night-rainbow.svg"
     alt="3D GitHub Contribution Graph"
-    width="1200"
+    width="1000"
   />
 </div>
 <div align="center">
@@ -476,17 +482,6 @@ graph LR
 
 ---
 
-## `$ cat working_on.todo`
-
-| 🎯 current | 📖 learning | 🔮 next |
-|:---|:---|:---|
-| E-Commerce Platform | Advanced System Design | Contribute to Major OSS |
-| AI Chatbot with RAG | Kubernetes & Cloud Native | Build SaaS Product |
-| Developer Tools | LLM Fine-tuning | Tech Blog & Tutorials |
-| Open Source Contributions | Performance Optimization | Speaking at Conferences |
-
----
-
 ## `$ cat collaborate.md`
 
 <table>
@@ -527,16 +522,6 @@ graph LR
 ## `$ ./fun_facts.sh`
 
 <div align="center">
-
-```text
-$ when not coding:
-> exploring new music genres
-> reading tech blogs & documentation
-> playing strategic games
-> learning new technologies
-> working out
-> trying new cuisines
-```
 
 <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Random Dev Quote" />
 
