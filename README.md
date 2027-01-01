@@ -482,30 +482,6 @@ graph LR
 
 ---
 
-## `$ cat collaborate.md`
-
-<table>
-<tr>
-<td width="33%" align="center">
-<code>&gt; open_source</code>
-<br/><br/>
-<sub>Contributing to meaningful projects that impact developers worldwide</sub>
-</td>
-<td width="33%" align="center">
-<code>&gt; ai_projects</code>
-<br/><br/>
-<sub>Building intelligent applications with Gen AI and LLMs</sub>
-</td>
-<td width="33%" align="center">
-<code>&gt; innovation</code>
-<br/><br/>
-<sub>Creating tools that solve real problems and enhance productivity</sub>
-</td>
-</tr>
-</table>
-
----
-
 ## `$ cat 2027_goals.todo`
 
 | goal | progress | status |
@@ -526,17 +502,6 @@ graph LR
 <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Random Dev Quote" />
 
 </div>
-
-```yaml
-editor:   VS Code — Tokyo Night Theme
-terminal: Oh My Zsh + Powerlevel10k
-font:     Fira Code (ligatures on)
-coffee:   black, no sugar
-music:    lo-fi beats while coding
-keyboard: mechanical, blue switches
-```
-
----
 
 ## `$ contact --send -v`
 
