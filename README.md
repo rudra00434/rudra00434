@@ -530,13 +530,6 @@ flowchart TB
 
 <div align="center">
 
-```diff
-+ open to collaborating on innovative projects
-+ always learning and exploring new technologies
-+ feel free to reach out for technical discussions
-+ happy to help with debugging and code reviews
-```
-
 [![Portfolio](https://img.shields.io/badge/portfolio-000000?style=for-the-badge&logoColor=39FF14)](https://portfolio-me-ycdu.onrender.com)
 [![Email](https://img.shields.io/badge/tatairudra39@gmail.com-000000?style=for-the-badge&logo=gmail&logoColor=FF00FF)](mailto:tatairudra39@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/connect-000000?style=for-the-badge&logo=linkedin&logoColor=00FFFF)](https://linkedin.com/in/rudranil-goswami-a33340298)
