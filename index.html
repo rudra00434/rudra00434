@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rudranil Goswami</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16171a;--ink:#ece8e1;--mute:#a29d94;--line:#ffffff24}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.5 'IBM Plex Sans',system-ui,sans-serif}
+canvas{display:block;touch-action:none;cursor:grab}
+header{position:fixed;top:22px;left:24px;pointer-events:none}
+h1{margin:0;font-size:22px;font-weight:600}
+header p{margin:0;color:var(--mute)}
+a{color:var(--ink);text-underline-offset:4px}
+.links{position:fixed;top:26px;right:24px;display:flex;gap:18px}
+nav{position:fixed;bottom:22px;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 12px}
+button{font:inherit;color:var(--ink);background:#222327cc;border:1px solid var(--line);border-radius:8px;padding:9px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#16171a}
+@media(max-width:640px){.links{top:78px;left:24px;right:auto}}
+</style>
+</head>
+<body>
+<header><h1>Rudranil Goswami</h1><p>Full stack developer and AI engineer</p></header>
+<div class="links"><a href="https://github.com/rudra00434">GitHub</a><a href="https://linkedin.com/in/rudranil-goswami-a33340298">LinkedIn</a><a href="https://portfolio-me-ycdu.onrender.com">Portfolio</a></div>
+<nav></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const projects=[
+['RansomwareShield','Ransomware_Shield','#e0705f','Detects ransomware in real time with a Random Forest ensemble, YARA rules, VirusTotal intelligence and an LLM threat explainer. Top 9 of 150+ at SIH 2025.'],
+['SoulPlayer','SoulPlayer','#5fb7c9','Streams music, podcasts and radio, with live listening rooms over WebSockets using Django Channels and Redis.'],
+['EcomCRM','EcomCRM','#d9a55b','E-commerce and CRM platform with live inventory, carts, order tracking, analytics and LangChain insights.'],
+['AI chatbot','CodeNova.Devs','#9d8bd6','A RAG chatbot with semantic search and conversation memory for grounded answers.']];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=new THREE.WebGLRenderer({antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.prepend(R.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,200);
+scene.background=new THREE.Color(0x16171a);scene.fog=new THREE.Fog(0x16171a,14,32);
+const col=h=>new THREE.Color(h).convertSRGBToLinear();
+const mat=(c,roughness,metalness=0)=>new THREE.MeshStandardMaterial({color:col(c),roughness,metalness});
+
+// studio softboxes, baked into reflections
+const env=new THREE.Scene();
+env.add(new THREE.Mesh(new THREE.BoxGeometry(30,30,30),new THREE.MeshBasicMaterial({color:0x151515,side:THREE.BackSide})));
+[[-9,8,4,6,'#fff1dd',4],[10,5,-2,5,'#cfe0ff',3],[0,13,0,9,'#ffffff',1.6]].forEach(([x,y,z,s,c,k])=>{
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(s,s),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k)}));
+  p.position.set(x,y,z);p.lookAt(0,0,0);env.add(p);
+});
+scene.environment=new THREE.PMREMGenerator(R).fromScene(env,.04).texture;
+
+const sun=new THREE.DirectionalLight(0xfff0dc,1.5);
+sun.position.set(-5,9,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;
+Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8});
+scene.add(sun);
+
+function canvasTex(w,h){
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=R.capabilities.getMaxAnisotropy();
+  return [c.getContext('2d'),t];
+}
+// wooden desk
+const [wx,wood]=canvasTex(1024,1024);
+wx.fillStyle='#4a3426';wx.fillRect(0,0,1024,1024);
+for(let i=0;i<700;i++){
+  const y=Math.random()*1024,a=Math.random()*7;
+  wx.strokeStyle=Math.random()<.6?`rgba(25,14,8,${Math.random()*.35})`:`rgba(160,115,75,${Math.random()*.18})`;
+  wx.lineWidth=.5+Math.random()*3;wx.beginPath();
+  for(let x=0;x<=1024;x+=32)wx.lineTo(x,y+Math.sin(x*Math.PI/512+a)*6);
+  wx.stroke();
+}
+wood.wrapS=wood.wrapT=THREE.RepeatWrapping;wood.repeat.set(4,4);
+const desk=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({map:wood,roughness:.55}));
+desk.rotation.x=-Math.PI/2;desk.receiveShadow=true;scene.add(desk);
+
+function add(m,x,y,z,parent=scene){m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m}
+function slab(w,d,h,r,m){
+  const s=new THREE.Shape(),x=-w/2,y=-d/2,b=Math.min(.02,h/3);
+  s.moveTo(x+r,y);s.lineTo(-x-r,y);s.quadraticCurveTo(-x,y,-x,y+r);s.lineTo(-x,-y-r);s.quadraticCurveTo(-x,-y,-x-r,-y);
+  s.lineTo(x+r,-y);s.quadraticCurveTo(x,-y,x,-y-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+  const g=new THREE.ExtrudeGeometry(s,{depth:h-2*b,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:3});
+  g.translate(0,0,b-h/2);g.rotateX(-Math.PI/2);
+  return new THREE.Mesh(g,m);
+}
+
+// laptop
+const alu=mat('#8b8e94',.36,.85),black=mat('#121316',.55,.2);
+add(slab(6,4.1,.18,.22,alu),0,.09,0);
+add(slab(5.45,1.9,.01,.06,black),0,.182,-.6);
+[[1,1,1,1,1,1,1,1,1,1,1,1,1,1.5],[1.5,1,1,1,1,1,1,1,1,1,1,1,1,1],[1.75,1,1,1,1,1,1,1,1,1,1,1,1.75],[2.25,1,1,1,1,1,1,1,1,1,1,2.25],[1,1,1,1.25,5,1.25,1,1,1,1]]
+.forEach((row,j)=>{let x=-2.65;row.forEach(k=>{const w=k*5.3/14.5;add(slab(w-.05,.31,.05,.04,black),x+w/2,.205,-1.33+j*.36);x+=w})});
+add(slab(2.3,1.35,.012,.08,mat('#7c7f85',.28,.8)),0,.184,1.15);
+add(new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,5,24),black),0,.2,-2).rotation.z=Math.PI/2;
+const lid=new THREE.Group();lid.position.set(0,.25,-2);scene.add(lid);
+add(slab(6,3.95,.1,.22,alu),0,.05,1.975,lid);
+add(new THREE.Mesh(new THREE.PlaneGeometry(5.9,3.84),black),0,-.002,1.975,lid).rotation.x=Math.PI/2;
+const [tx,tex]=canvasTex(1280,800);
+const screen=new THREE.Mesh(new THREE.PlaneGeometry(5.76,3.6),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));
+screen.rotation.x=Math.PI/2;screen.position.set(0,-.004,1.99);lid.add(screen);
+const glow=new THREE.PointLight(0xffffff,0,6);glow.position.set(0,1.5,-.9);scene.add(glow);
+
+// coffee mug
+const mug=new THREE.Group();mug.position.set(4.3,0,.3);scene.add(mug);
+const ceramic=new THREE.MeshPhysicalMaterial({color:col('#d8d2c6'),roughness:.3,clearcoat:.8,side:THREE.DoubleSide});
+add(new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.48,0],[.55,.08],[.58,1.15],[.55,1.19],[.52,1.15],[.49,.15],[0,.12]].map(p=>new THREE.Vector2(...p)),64),ceramic),0,0,0,mug);
+add(new THREE.Mesh(new THREE.TorusGeometry(.32,.085,16,40,Math.PI),ceramic),.56,.62,0,mug).rotation.z=-Math.PI/2;
+add(new THREE.Mesh(new THREE.CircleGeometry(.5,48),mat('#2a160b',.12)),0,.96,0,mug).rotation.x=-Math.PI/2;
+
+// terminal on the screen
+let lines=[],color='#8fbf7f',shown=0,last=-1;
+const wrap=s=>s.match(/.{1,60}(\s|$)/g);
+function draw(){
+  tx.fillStyle='#0f1115';tx.fillRect(0,0,1280,800);
+  tx.fillStyle='#1c1f25';tx.fillRect(0,0,1280,56);
+  ['#e0705f','#d9a55b','#7fb56e'].forEach((c,i)=>{tx.fillStyle=c;tx.beginPath();tx.arc(34+i*30,28,9,0,7);tx.fill()});
+  let left=shown,y=128;
+  for(const l of lines){
+    const s=l.slice(0,left);
+    tx.font=(l[0]=='$'?'600':'400')+' 30px "IBM Plex Mono",monospace';
+    tx.fillStyle=l[0]=='$'?color:'#d9d6cf';tx.fillText(s,60,y);
+    if(left<=l.length){tx.fillRect(60+tx.measureText(s).width+4,y-26,16,32);break}
+    left-=l.length;y+=52;
+  }
+  tex.needsUpdate=true;
+}
+function type(next,c){lines=next;color=c;shown=calm?1e4:0;last=-1;glow.color.set(c)}
+type(['$ whoami','Rudranil Goswami, full stack developer and AI engineer',' ','$ ls projects/','RansomwareShield  SoulPlayer  EcomCRM  ai-chatbot-rag',' ','Pick a project below.'],'#8fbf7f');
+document.fonts.load('30px "IBM Plex Mono"').then(()=>last=-1);
+
+// camera and controls
+const goal={a:.42,e:.42,r:13},now={a:.9,e:.65,r:17};
+const nav=document.querySelector('nav'),link=document.createElement('a');
+link.style.alignSelf='center';link.hidden=true;link.textContent='View code';link.target='_blank';link.rel='noopener';
+projects.forEach(([name,repo,c,text])=>{
+  const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{
+    nav.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));
+    type(['$ cat '+repo+'/README.md',' ',...wrap(text)],c);
+    Object.assign(goal,{a:0,e:.3,r:11});
+    link.href='https://github.com/rudra00434/'+repo;link.hidden=false;
+  };
+  nav.append(b);
+});
+nav.append(link);
+let drag=null;const el=R.domElement,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+el.onpointerdown=e=>{drag=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)};
+el.onpointermove=e=>{if(!drag)return;goal.a=clamp(goal.a-(e.clientX-drag[0])*.006,-1.3,1.3);goal.e=clamp(goal.e+(e.clientY-drag[1])*.004,.12,1.15);drag=[e.clientX,e.clientY]};
+el.onpointerup=el.onpointercancel=()=>drag=null;
+el.addEventListener('wheel',e=>goal.r=clamp(goal.r+e.deltaY*.01,8,18),{passive:true});
+function resize(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+
+R.setAnimationLoop(ms=>{
+  const p=calm?1:clamp((ms-500)/2200,0,1),open=1-Math.pow(1-p,3);
+  lid.rotation.x=-1.84*open;
+  screen.material.color.setScalar(open);glow.intensity=.5*open;
+  if(!calm&&open>.9)shown+=1.2;
+  const n=Math.floor(shown);
+  if(n!==last){last=n;draw()}
+  for(const k in now)now[k]+=(goal[k]-now[k])*.05;
+  const a=now.a+(calm?0:Math.sin(ms/4000)*.03),d=now.r*Math.max(1,1.25/cam.aspect);
+  cam.position.set(d*Math.cos(now.e)*Math.sin(a),1.3+d*Math.sin(now.e),-.4+d*Math.cos(now.e)*Math.cos(a));
+  cam.lookAt(0,1.3,-.4);
+  scene.fog.near=d+3;scene.fog.far=d+22;
+  R.render(scene,cam);
+});
+</script>
+</body>
+</html>
