@@ -418,12 +418,12 @@ mindmap
 </div>
 
 ```diff
-+ [OK] Mastered Full Stack Development with Java & Python
-+ [OK] Successfully integrated AI/ML into production applications
-+ [OK] Deployed multiple scalable microservices architectures
-+ [OK] Contributed to open source projects, helped 100+ developers
-+ [OK] Continuous learner — always exploring new technologies
-+ [OK] Built a tool that's now used by multiple development teams
+        + [OK] Mastered Full Stack Development with Java & Python
+        + [OK] Successfully integrated AI/ML into production applications
+        + [OK] Deployed multiple scalable microservices architectures
+        + [OK] Contributed to open source projects, helped 100+ developers
+        + [OK] Continuous learner — always exploring new technologies
+        + [OK] Built a tool that's now used by multiple development teams
 ```
 
 ---
