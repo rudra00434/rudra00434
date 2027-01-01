@@ -326,14 +326,35 @@ Multi-engine ML ensemble (Random Forest) combined with YARA rule matching and Vi
 </table>
 
 ---
-
 ## `$ cat current_focus.json`
 
 <div align="center">
 
 ```mermaid
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'background': '#0D1117',
+    'primaryColor': '#161B22',
+    'primaryTextColor': '#E6EDF3',
+    'cScale0': '#39FF14',
+    'cScale1': '#00FFFF',
+    'cScale2': '#D2A8FF',
+    'cScaleLabel0': '#0D1117',
+    'cScaleLabel1': '#0D1117',
+    'cScaleLabel2': '#0D1117',
+    'cScalePeer0': '#112614',
+    'cScalePeer1': '#0D2429',
+    'cScalePeer2': '#241533',
+    'cScaleInv0': '#39FF14',
+    'cScaleInv1': '#00FFFF',
+    'cScaleInv2': '#D2A8FF',
+    'edgeLabelBackground': '#0D1117',
+    'lineColor': '#30363D'
+  }
+}}%%
 mindmap
-  root((rudranil))
+  root(("⚡ rudranil"))
     Full Stack Development
       Spring Boot Microservices
         API Gateway
@@ -375,59 +396,14 @@ mindmap
         Performance Optimization
 ```
 
+<sub>
+  <img src="https://img.shields.io/badge/●_FULL_STACK-DEV-39FF14?style=flat-square&labelColor=0D1117" alt="Full Stack" />
+  <img src="https://img.shields.io/badge/●_GENERATIVE_AI-LLM_&_RAG-00FFFF?style=flat-square&labelColor=0D1117" alt="Generative AI" />
+  <img src="https://img.shields.io/badge/●_LEARNING-CLOUD_&_DEVOPS-D2A8FF?style=flat-square&labelColor=0D1117" alt="Learning & Growth" />
+</sub>
+
 </div>
-
----
-
-## `$ cat skills.yaml`
-
-<table>
-<tr>
-<td width="50%">
-
-```text
-# backend_development
-Java Spring Boot     ████████████████████░   95%
-Python Django        ███████████████████░░   90%
-Node.js & Express    ████████████████░░░░░   85%
-RESTful API Design   ███████████████████░░   90%
-Microservices        ███████████████░░░░░░   80%
-```
-
-```text
-# database_and_cloud
-MySQL & PostgreSQL   ███████████████████░░   90%
-MongoDB              ████████████████░░░░░   85%
-Firebase             ███████████████░░░░░░   80%
-Redis Caching        ██████████████░░░░░░░   75%
-AWS Services         ███████████████░░░░░░   78%
-```
-
-</td>
-<td width="50%">
-
-```text
-# frontend_development
-React.js             ████████████████████░   90%
-JavaScript/ES6+      ███████████████████░░   88%
-HTML5 & CSS3         ████████████████████░   95%
-TailwindCSS          ████████████████░░░░░   85%
-Redux State Mgmt     ███████████████░░░░░░   80%
-```
-
-```text
-# ai_ml_and_tools
-Gen AI & LLMs        ████████████████░░░░░   82%
-Python ML Libraries  ███████████████░░░░░░   80%
-Git & GitHub         ████████████████████░   95%
-Docker & K8s         ███████████████░░░░░░   78%
-CI/CD Pipelines      ██████████████░░░░░░░   72%
-```
-
-</td>
-</tr>
-</table>
-
+ 
 ---
 
 ## `$ cat achievements.log`
