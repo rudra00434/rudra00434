@@ -213,7 +213,6 @@ journey
 </div>
 
 ---
-
 ## `$ ls projects/ --sort=featured`
 
 <table>
@@ -221,104 +220,108 @@ journey
 <td width="50%" valign="top">
 
 ```text
-$ cd EcomCRM/ && cat README.md
+~/projects/EcomCRM $ cat README.md
 ```
-### 🛒 EcomCRM
-> AI-powered smart business intelligence system with analytics dashboard
+### 🛒 EcomCRM &nbsp; ![Full Stack](https://img.shields.io/badge/FULL_STACK-39FF14?style=flat-square&labelColor=0D1117)
+> *AI-powered business intelligence & analytics CRM*
 
-<div align="center">
+Full-stack e-commerce & CRM platform featuring real-time inventory management, auth, order tracking, analytics dashboards, and LLM-powered business insights via LangChain.
 
-![Django](https://img.shields.io/badge/django-000000?style=flat-square&logo=django&logoColor=39FF14)
-![Tailwind](https://img.shields.io/badge/tailwind-000000?style=flat-square&logo=tailwind-css&logoColor=00FFFF)
-![JavaScript](https://img.shields.io/badge/js-000000?style=flat-square&logo=javascript&logoColor=39FF14)
-![Chart.js](https://img.shields.io/badge/chart.js-000000?style=flat-square&logo=chart.js&logoColor=FF00FF)
-![MySQL](https://img.shields.io/badge/mysql-000000?style=flat-square&logo=mysql&logoColor=FF00FF)
-![LangChain](https://img.shields.io/badge/langchain-000000?style=flat-square&logoColor=39FF14)
-![Cloudinary](https://img.shields.io/badge/cloudinary-000000?style=flat-square&logo=cloudinary&logoColor=00FFFF)
-
-</div>
-
-Full-stack e-commerce & CRM platform — real-time inventory management, admin dashboard, auth, cart & order tracking, and analytics, enhanced with LLM-powered insights via LangChain.
-
-<p align="center">
-<a href="#"><img src="https://img.shields.io/badge/live__demo-000000?style=for-the-badge&logoColor=39FF14" /></a>
-<a href="https://github.com/rudra00434/EcomCRM.git"><img src="https://img.shields.io/badge/source-000000?style=for-the-badge&logo=github&logoColor=39FF14" /></a>
+<p>
+  <img src="https://img.shields.io/badge/Django-0D1117?style=flat-square&logo=django&logoColor=39FF14" />
+  <img src="https://img.shields.io/badge/Tailwind-0D1117?style=flat-square&logo=tailwind-css&logoColor=00FFFF" />
+  <img src="https://img.shields.io/badge/JavaScript-0D1117?style=flat-square&logo=javascript&logoColor=39FF14" />
+  <img src="https://img.shields.io/badge/Chart.js-0D1117?style=flat-square&logo=chart.js&logoColor=D2A8FF" />
+  <img src="https://img.shields.io/badge/MySQL-0D1117?style=flat-square&logo=mysql&logoColor=00FFFF" />
+  <img src="https://img.shields.io/badge/LangChain-0D1117?style=flat-square&logo=chainlink&logoColor=39FF14" />
+  <img src="https://img.shields.io/badge/Cloudinary-0D1117?style=flat-square&logo=cloudinary&logoColor=D2A8FF" />
 </p>
 
----
-
-```text
-$ cd SoulPlayer/ && cat README.md
-```
-### 🎧 SoulPlayer
-> Music, podcast & radio streaming platform with live listening rooms
-
-<div align="center">
-
-![Django](https://img.shields.io/badge/django_channels-000000?style=flat-square&logo=django&logoColor=39FF14)
-![WebSocket](https://img.shields.io/badge/websocket-000000?style=flat-square&logo=socket.io&logoColor=00FFFF)
-![Redis](https://img.shields.io/badge/redis-000000?style=flat-square&logo=redis&logoColor=FF00FF)
-![PostgreSQL](https://img.shields.io/badge/postgresql-000000?style=flat-square&logo=postgresql&logoColor=FF00FF)
-
-</div>
-
-Real-time listening rooms over WebSockets via Django Channels, JioSaavn API integration for streaming & trending tracks, voice search, and a glassmorphism dark UI with Redis-backed caching.
-
 <p align="center">
-<a href="#"><img src="https://img.shields.io/badge/live__demo-000000?style=for-the-badge&logoColor=39FF14" /></a>
-<a href="https://github.com/rudra00434/SoulPlayer.git"><img src="https://img.shields.io/badge/source-000000?style=for-the-badge&logo=github&logoColor=39FF14" /></a>
+  <a href="#"><img src="https://img.shields.io/badge/▶_LIVE_DEMO-0D1117?style=for-the-badge&color=39FF14" /></a>
+  &nbsp;
+  <a href="https://github.com/rudra00434/EcomCRM.git"><img src="https://img.shields.io/badge/SOURCE_CODE-0D1117?style=for-the-badge&logo=github&logoColor=E6EDF3&color=30363D" /></a>
 </p>
 
 </td>
 <td width="50%" valign="top">
 
 ```text
-$ cd ai-chatbot-rag/ && cat README.md
+~/projects/ai-chatbot-rag $ cat README.md
 ```
-### 🤖 AI Chatbot with RAG
-> LLM-powered chatbot with Retrieval Augmented Generation
+### 🤖 AI Chatbot with RAG &nbsp; ![Gen AI](https://img.shields.io/badge/GEN_AI-00FFFF?style=flat-square&labelColor=0D1117)
+> *LLM-powered chatbot with Retrieval-Augmented Generation*
 
-<div align="center">
+Intelligent assistant powered by LLMs with semantic search and RAG pipelines. Implements context-aware responses and persistent conversation memory for grounded answers.
 
-![Python](https://img.shields.io/badge/python-000000?style=flat-square&logo=python&logoColor=39FF14)
-![FastAPI](https://img.shields.io/badge/fastapi-000000?style=for-the-badge&logo=fastapi&logoColor=39FF14)
-![LangChain](https://img.shields.io/badge/langchain-000000?style=flat-square&logoColor=39FF14)
-![OpenAI](https://img.shields.io/badge/openai-000000?style=flat-square&logo=openai&logoColor=00FFFF)
-
-</div>
-
-Intelligent chatbot powered by LLMs with semantic search and RAG. Implements context-aware responses and conversation memory for grounded, accurate answers.
-
-<p align="center">
-<a href="#"><img src="https://img.shields.io/badge/live__demo-000000?style=for-the-badge&logoColor=39FF14" /></a>
-<a href="https://github.com/rudra00434/CodeNova.Devs.git"><img src="https://img.shields.io/badge/source-000000?style=for-the-badge&logo=github&logoColor=39FF14" /></a>
+<p>
+  <img src="https://img.shields.io/badge/Python-0D1117?style=flat-square&logo=python&logoColor=39FF14" />
+  <img src="https://img.shields.io/badge/FastAPI-0D1117?style=flat-square&logo=fastapi&logoColor=00FFFF" />
+  <img src="https://img.shields.io/badge/LangChain-0D1117?style=flat-square&logo=chainlink&logoColor=39FF14" />
+  <img src="https://img.shields.io/badge/OpenAI-0D1117?style=flat-square&logo=openai&logoColor=D2A8FF" />
 </p>
 
----
-
-```text
-$ cd RansomwareShield/ && cat README.md
-```
-### 🛡️ RansomwareShield
-> AI-powered advanced cybersecurity platform
-
-<div align="center">
-
-![Django](https://img.shields.io/badge/django-000000?style=flat-square&logo=django&logoColor=39FF14)
-![React](https://img.shields.io/badge/react-000000?style=flat-square&logo=react&logoColor=00FFFF)
-![Groq](https://img.shields.io/badge/groq-000000?style=flat-square&logo=groq&logoColor=FF00FF)
-![LangChain](https://img.shields.io/badge/langchain-000000?style=flat-square&logoColor=39FF14)
-![VirusTotal](https://img.shields.io/badge/virustotal-000000?style=flat-square&logo=virustotal&logoColor=FF00FF)
-![YARA](https://img.shields.io/badge/yara-000000?style=flat-square&logoColor=FFB000)
-![Scikit--learn](https://img.shields.io/badge/scikit--learn-000000?style=flat-square&logo=scikit-learn&logoColor=FFB000)
-
-</div>
-
-Multi-engine ML ensemble (Random Forest) combined with YARA rule matching and VirusTotal threat intelligence, plus an LLM-based (Groq/LangChain) threat explainer, honeyfile traps, and WebSocket integration for real-time ransomware detection. 🏆 Top 9 of 150+ at SIH 2025.
+<br/>
 
 <p align="center">
-<a href="#"><img src="https://img.shields.io/badge/live__demo-000000?style=for-the-badge&logoColor=39FF14" /></a>
-<a href="https://github.com/rudra00434/Ransomware_Shield.git"><img src="https://img.shields.io/badge/source-000000?style=for-the-badge&logo=github&logoColor=39FF14" /></a>
+  <a href="#"><img src="https://img.shields.io/badge/▶_LIVE_DEMO-0D1117?style=for-the-badge&color=00FFFF" /></a>
+  &nbsp;
+  <a href="https://github.com/rudra00434/CodeNova.Devs.git"><img src="https://img.shields.io/badge/SOURCE_CODE-0D1117?style=for-the-badge&logo=github&logoColor=E6EDF3&color=30363D" /></a>
+</p>
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+```text
+~/projects/SoulPlayer $ cat README.md
+```
+### 🎧 SoulPlayer &nbsp; ![Real Time](https://img.shields.io/badge/REAL--TIME-D2A8FF?style=flat-square&labelColor=0D1117)
+> *Music & podcast streaming with synchronized listening rooms*
+
+Real-time listening rooms over WebSockets via Django Channels, JioSaavn API streaming & trending tracks, voice search, and a glassmorphic dark UI backed by Redis caching.
+
+<p>
+  <img src="https://img.shields.io/badge/Django_Channels-0D1117?style=flat-square&logo=django&logoColor=39FF14" />
+  <img src="https://img.shields.io/badge/WebSocket-0D1117?style=flat-square&logo=socket.io&logoColor=00FFFF" />
+  <img src="https://img.shields.io/badge/Redis-0D1117?style=flat-square&logo=redis&logoColor=D2A8FF" />
+  <img src="https://img.shields.io/badge/PostgreSQL-0D1117?style=flat-square&logo=postgresql&logoColor=00FFFF" />
+</p>
+
+<br/>
+
+<p align="center">
+  <a href="#"><img src="https://img.shields.io/badge/▶_LIVE_DEMO-0D1117?style=for-the-badge&color=D2A8FF" /></a>
+  &nbsp;
+  <a href="https://github.com/rudra00434/SoulPlayer.git"><img src="https://img.shields.io/badge/SOURCE_CODE-0D1117?style=for-the-badge&logo=github&logoColor=E6EDF3&color=30363D" /></a>
+</p>
+
+</td>
+<td width="50%" valign="top">
+
+```text
+~/projects/RansomwareShield $ cat README.md
+```
+### 🛡️ RansomwareShield &nbsp; ![SIH 2025](https://img.shields.io/badge/🏆_TOP_9_/_150+-SIH_2025-FFB000?style=flat-square&labelColor=0D1117)
+> *AI-powered multi-engine cybersecurity platform*
+
+ML ensemble (Random Forest) combined with YARA rules & VirusTotal threat intel, Groq/LangChain threat explainer, honeyfile traps, and real-time WebSocket ransomware alerts.
+
+<p>
+  <img src="https://img.shields.io/badge/Django-0D1117?style=flat-square&logo=django&logoColor=39FF14" />
+  <img src="https://img.shields.io/badge/React-0D1117?style=flat-square&logo=react&logoColor=00FFFF" />
+  <img src="https://img.shields.io/badge/Groq-0D1117?style=flat-square&logo=groq&logoColor=D2A8FF" />
+  <img src="https://img.shields.io/badge/LangChain-0D1117?style=flat-square&logo=chainlink&logoColor=39FF14" />
+  <img src="https://img.shields.io/badge/VirusTotal-0D1117?style=flat-square&logo=virustotal&logoColor=00FFFF" />
+  <img src="https://img.shields.io/badge/YARA-0D1117?style=flat-square&logoColor=FFB000" />
+  <img src="https://img.shields.io/badge/Scikit--learn-0D1117?style=flat-square&logo=scikit-learn&logoColor=FFB000" />
+</p>
+
+<p align="center">
+  <a href="#"><img src="https://img.shields.io/badge/▶_LIVE_DEMO-0D1117?style=for-the-badge&color=FFB000" /></a>
+  &nbsp;
+  <a href="https://github.com/rudra00434/Ransomware_Shield.git"><img src="https://img.shields.io/badge/SOURCE_CODE-0D1117?style=for-the-badge&logo=github&logoColor=E6EDF3&color=30363D" /></a>
 </p>
 
 </td>
@@ -418,12 +421,12 @@ mindmap
 </div>
 
 ```diff
-        + [OK] Mastered Full Stack Development with Java & Python
-        + [OK] Successfully integrated AI/ML into production applications
-        + [OK] Deployed multiple scalable microservices architectures
-        + [OK] Contributed to open source projects, helped 100+ developers
-        + [OK] Continuous learner — always exploring new technologies
-        + [OK] Built a tool that's now used by multiple development teams
++ [OK] Mastered Full Stack Development with Java & Python
++ [OK] Successfully integrated AI/ML into production applications
++ [OK] Deployed multiple scalable microservices architectures
++ [OK] Contributed to open source projects, helped 100+ developers
++ [OK] Continuous learner — always exploring new technologies
++ [OK] Built a tool that's now used by multiple development teams
 ```
 
 ---
@@ -494,16 +497,26 @@ flowchart TB
 
 ## `$ cat 2027_goals.todo`
 
-| goal | progress | status |
-|:---|:---|:---|
-| 🚀 Launch SaaS Product | ████████░░ 80% | in_progress |
-| 📝 Write 50 Technical Articles | ████░░░░░░ 40% | in_progress |
-| 🤝 Contribute to 10 OSS Projects | ██████░░░░ 60% | in_progress |
-| 🎓 Master System Design | ███████░░░ 70% | in_progress |
-| 🌟 Reach 100 GitHub Stars | ███████░░░ 70% | in_progress |
-| 🏅 Speak at Tech Conference | ████░░░░░░ 40% | planned |
+<div align="center">
 
----
+| # | Goal | Progress | Status |
+|:---:|:---|:---:|:---:|
+| `01` | 🚀 **Launch SaaS Product**<br/><sub><i>End-to-end deployment & user onboarding</i></sub> | ![80%](https://geps.dev/progress/80?dangerColor=0D1117&warningColor=00FFFF&successColor=39FF14) | ![In Progress](https://img.shields.io/badge/IN_PROGRESS-39FF14?style=flat-square&labelColor=0D1117) |
+| `02` | 🎓 **Master System Design**<br/><sub><i>Scalability, caching & distributed systems</i></sub> | ![70%](https://geps.dev/progress/70?dangerColor=0D1117&warningColor=00FFFF&successColor=39FF14) | ![In Progress](https://img.shields.io/badge/IN_PROGRESS-00FFFF?style=flat-square&labelColor=0D1117) |
+| `03` | 🌟 **Reach 100 GitHub Stars**<br/><sub><i>Open-source visibility & polished docs</i></sub> | ![70%](https://geps.dev/progress/70?dangerColor=0D1117&warningColor=00FFFF&successColor=39FF14) | ![In Progress](https://img.shields.io/badge/IN_PROGRESS-00FFFF?style=flat-square&labelColor=0D1117) |
+| `04` | 🤝 **Contribute to 10 OSS Projects**<br/><sub><i>Meaningful PRs & issue triage</i></sub> | ![60%](https://geps.dev/progress/60?dangerColor=0D1117&warningColor=00FFFF&successColor=39FF14) | ![In Progress](https://img.shields.io/badge/IN_PROGRESS-00FFFF?style=flat-square&labelColor=0D1117) |
+| `05` | 📝 **Write 50 Technical Articles**<br/><sub><i>AI engineering, backend & security deep dives</i></sub> | ![40%](https://geps.dev/progress/40?dangerColor=0D1117&warningColor=00FFFF&successColor=39FF14) | ![In Progress](https://img.shields.io/badge/IN_PROGRESS-D2A8FF?style=flat-square&labelColor=0D1117) |
+| `06` | 🏅 **Speak at Tech Conference**<br/><sub><i>CFP submissions & live workshop prep</i></sub> | ![40%](https://geps.dev/progress/40?dangerColor=0D1117&warningColor=00FFFF&successColor=39FF14) | ![Planned](https://img.shields.io/badge/PLANNED-8B949E?style=flat-square&labelColor=0D1117) |
+
+<sub>
+  <img src="https://img.shields.io/badge/TOTAL_COMPLETION-60%25-39FF14?style=flat-square&labelColor=0D1117" alt="Overall Progress" />
+  <img src="https://img.shields.io/badge/ACTIVE_GOALS-5-00FFFF?style=flat-square&labelColor=0D1117" alt="Active Goals" />
+  <img src="https://img.shields.io/badge/PLANNED-1-8B949E?style=flat-square&labelColor=0D1117" alt="Planned" />
+  <img src="https://img.shields.io/badge/UPDATED-JAN_2027-D2A8FF?style=flat-square&labelColor=0D1117" alt="Last Updated" />
+</sub>
+
+</div>
+
 
 ## `$ ./fun_facts.sh`
 
