@@ -410,10 +410,10 @@ mindmap
 
 <div align="center">
 
-![Projects](https://img.shields.io/badge/projects-25+-000000?style=for-the-badge&logo=github&logoColor=39FF14)
-![Stars](https://img.shields.io/badge/stars-50+-000000?style=for-the-badge&logo=github&logoColor=FFB000)
+![Projects](https://img.shields.io/badge/projects-35+-000000?style=for-the-badge&logo=github&logoColor=39FF14)
+![Stars](https://img.shields.io/badge/stars-100+-000000?style=for-the-badge&logo=github&logoColor=FFB000)
 ![Contributions](https://img.shields.io/badge/contributions-500+-000000?style=for-the-badge&logo=github&logoColor=39FF14)
-![Repos](https://img.shields.io/badge/repos-40+-000000?style=for-the-badge&logo=github&logoColor=00FFFF)
+![Repos](https://img.shields.io/badge/repos-80+-000000?style=for-the-badge&logo=github&logoColor=00FFFF)
 
 </div>
 
