@@ -60,29 +60,6 @@ Philosophy  : "Code with passion, debug with
 </tr>
 </table>
 
-<div align="center">
-
-```mermaid
-journey
-    title dev_journey.log
-    section Foundation
-      Started Coding: 5: Me
-      Learned C/C++: 5: Me
-      Mastered DSA: 4: Me
-    section Web Development
-      HTML/CSS/JS: 5: Me
-      React & Backend: 5: Me
-      Full Stack Projects: 4: Me
-    section Advanced
-      Gen AI & LLM: 4: Me
-      Cloud & DevOps: 3: Me
-      System Design: 4: Me
-```
-
-</div>
-
----
-
 ## `$ ls -la tech-stack/`
 
 <div align="center">
@@ -420,16 +397,6 @@ mindmap
 
 </div>
 
-```diff
-+ [OK] Mastered Full Stack Development with Java & Python
-+ [OK] Successfully integrated AI/ML into production applications
-+ [OK] Deployed multiple scalable microservices architectures
-+ [OK] Contributed to open source projects, helped 100+ developers
-+ [OK] Continuous learner — always exploring new technologies
-+ [OK] Built a tool that's now used by multiple development teams
-```
-
----
 ## `$ cat learning_path.md`
 
 <div align="center">
