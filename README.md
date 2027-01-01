@@ -451,31 +451,65 @@ CI/CD Pipelines      ██████████████░░░░░�
 ```
 
 ---
-
 ## `$ cat learning_path.md`
 
 <div align="center">
 
 ```mermaid
-graph LR
-    A[Programming<br/>Fundamentals] --> B[Web<br/>Development]
-    B --> C[Backend<br/>Frameworks]
-    C --> D[Database<br/>Design]
-    D --> E[Full Stack<br/>Projects]
-    E --> F[Cloud &<br/>DevOps]
-    F --> G[AI/ML<br/>Integration]
-    G --> H[System<br/>Design]
-    H --> I[Currently:<br/>LLM Engineering]
+%%{init: {'theme': 'base', 'themeVariables': { 'background': '#0D1117', 'primaryColor': '#161B22', 'lineColor': '#30363D', 'textColor': '#C9D1D9' }}}%%
+flowchart TB
+    subgraph P1 ["⚡ PHASE 01 · CORE FOUNDATIONS"]
+        direction LR
+        A["<b>Programming</b><br/><i>Fundamentals & DSA</i>"]
+        B["<b>Web Development</b><br/><i>HTML · CSS · JS</i>"]
+        C["<b>Backend Frameworks</b><br/><i>Django · Spring · FastAPI</i>"]
+        D["<b>Database Design</b><br/><i>SQL · NoSQL · Vector</i>"]
+        A ==> B ==> C ==> D
+    end
 
-    style A fill:#0D1117,stroke:#39FF14,color:#C9D1D9
-    style B fill:#0D1117,stroke:#39FF14,color:#C9D1D9
-    style C fill:#0D1117,stroke:#39FF14,color:#C9D1D9
-    style D fill:#0D1117,stroke:#39FF14,color:#C9D1D9
-    style E fill:#0D1117,stroke:#39FF14,color:#C9D1D9
-    style F fill:#0D1117,stroke:#00FFFF,color:#C9D1D9
-    style G fill:#0D1117,stroke:#00FFFF,color:#C9D1D9
-    style H fill:#0D1117,stroke:#00FFFF,color:#C9D1D9
-    style I fill:#39FF14,stroke:#39FF14,color:#000000
+    subgraph P2 ["🚀 PHASE 02 · PRODUCTION & SCALE"]
+        direction LR
+        E["<b>Full Stack Projects</b><br/><i>End-to-End Architecture</i>"]
+        F["<b>Cloud & DevOps</b><br/><i>Docker · CI/CD · Cloud</i>"]
+        G["<b>System Design</b><br/><i>Caching · Load Balancing</i>"]
+        E ==> F ==> G
+    end
+
+    subgraph P3 ["🧠 PHASE 03 · CURRENT FOCUS"]
+        direction LR
+        H["<b>AI / ML Integration</b><br/><i>APIs · Real-time Pipelines</i>"]
+        I["<b>🔥 LLM Engineering</b><br/><i>RAG · Agentic AI · Tool Use</i>"]
+        H ==> I
+    end
+
+    P1 ==> P2 ==> P3
+
+    %% Phase 1: Neon Green (Mastered)
+    style P1 fill:#0D1117,stroke:#39FF14,stroke-width:1.5px,stroke-dasharray: 4 4,color:#39FF14
+    style A fill:#111D13,stroke:#39FF14,stroke-width:1.5px,color:#E6EDF3
+    style B fill:#111D13,stroke:#39FF14,stroke-width:1.5px,color:#E6EDF3
+    style C fill:#111D13,stroke:#39FF14,stroke-width:1.5px,color:#E6EDF3
+    style D fill:#111D13,stroke:#39FF14,stroke-width:1.5px,color:#E6EDF3
+
+    %% Phase 2: Cyber Cyan (In Production)
+    style P2 fill:#0D1117,stroke:#00FFFF,stroke-width:1.5px,stroke-dasharray: 4 4,color:#00FFFF
+    style E fill:#0D1D22,stroke:#00FFFF,stroke-width:1.5px,color:#E6EDF3
+    style F fill:#0D1D22,stroke:#00FFFF,stroke-width:1.5px,color:#E6EDF3
+    style G fill:#0D1D22,stroke:#00FFFF,stroke-width:1.5px,color:#E6EDF3
+
+    %% Phase 3: Active Focus (Glowing Matrix / Magenta Accent)
+    style P3 fill:#0D1117,stroke:#D2A8FF,stroke-width:1.5px,stroke-dasharray: 4 4,color:#D2A8FF
+    style H fill:#1F1228,stroke:#D2A8FF,stroke-width:1.5px,color:#E6EDF3
+    style I fill:#39FF14,stroke:#39FF14,stroke-width:2.5px,color:#0D1117
+```
+
+<sub>
+  <img src="https://img.shields.io/badge/■_PHASE_01-MASTERED-39FF14?style=flat-square&labelColor=0D1117" alt="Mastered" />
+  <img src="https://img.shields.io/badge/■_PHASE_02-ACTIVE_BUILD-00FFFF?style=flat-square&labelColor=0D1117" alt="Active Build" />
+  <img src="https://img.shields.io/badge/■_PHASE_03-CURRENT_FOCUS-D2A8FF?style=flat-square&labelColor=0D1117" alt="Current Focus" />
+</sub>
+
+</div>
 ```
 
 </div>
