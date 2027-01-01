@@ -2,170 +2,1607 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rudranil Goswami</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#16171a;--ink:#ece8e1;--mute:#a29d94;--line:#ffffff24}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.5 'IBM Plex Sans',system-ui,sans-serif}
-canvas{display:block;touch-action:none;cursor:grab}
-header{position:fixed;top:22px;left:24px;pointer-events:none}
-h1{margin:0;font-size:22px;font-weight:600}
-header p{margin:0;color:var(--mute)}
-a{color:var(--ink);text-underline-offset:4px}
-.links{position:fixed;top:26px;right:24px;display:flex;gap:18px}
-nav{position:fixed;bottom:22px;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 12px}
-button{font:inherit;color:var(--ink);background:#222327cc;border:1px solid var(--line);border-radius:8px;padding:9px 16px;cursor:pointer}
-button[aria-pressed=true]{background:var(--ink);color:#16171a}
-@media(max-width:640px){.links{top:78px;left:24px;right:auto}}
+  :root {
+    color-scheme: dark;
+    --bg: #0e1014;
+    --ink: #ece8e1;
+    --mute: #9e9990;
+    --line: rgba(255, 255, 255, 0.14);
+    --glass: rgba(20, 22, 28, 0.62);
+    --accent: #8fbf7f;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px/1.5 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: grab;
+  }
+  canvas.grabbing { cursor: grabbing; }
+  canvas.pointing { cursor: pointer; }
+
+  /* Header */
+  header {
+    position: fixed;
+    top: 22px;
+    left: 26px;
+    z-index: 20;
+    pointer-events: none;
+  }
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .accent-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    transition: background 0.5s ease, box-shadow 0.5s ease;
+    flex-shrink: 0;
+  }
+  h1 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
+  }
+  header p {
+    margin: 2px 0 0 19px;
+    color: var(--mute);
+    font-size: 13px;
+    font-weight: 400;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Top-right frosted links */
+  .links {
+    position: fixed;
+    top: 22px;
+    right: 26px;
+    z-index: 30;
+    display: flex;
+    gap: 8px;
+    padding: 5px;
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  .links a:hover, .links a:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+    outline: none;
+    transform: translateY(-1px);
+  }
+  .links a svg {
+    width: 12px;
+    height: 12px;
+    opacity: 0.7;
+  }
+
+  /* Floating project readout card */
+  .readout {
+    position: fixed;
+    left: 50%;
+    bottom: 98px;
+    transform: translateX(-50%) translateY(10px);
+    z-index: 25;
+    width: min(560px, calc(100vw - 28px));
+    padding: 13px 16px;
+    background: rgba(16, 18, 24, 0.76);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.32s ease, transform 0.32s ease, border-color 0.4s ease;
+  }
+  .readout.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+  }
+  .readout-text {
+    min-width: 0;
+  }
+  .readout-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 3px;
+  }
+  .readout-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .readout-repo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--mute);
+  }
+  .readout-desc {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #cfc9bf;
+  }
+  .view-code-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #0e1014;
+    background: var(--accent);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, filter 0.2s ease, background 0.35s ease;
+  }
+  .view-code-btn:hover, .view-code-btn:focus-visible {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+    outline: none;
+  }
+
+  /* Bottom dock */
+  .dock-wrap {
+    position: fixed;
+    bottom: 18px;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 0 12px;
+    pointer-events: none;
+  }
+  nav {
+    pointer-events: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  }
+  nav button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: #d8d3ca;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 8px 13px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+  }
+  nav button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--ink);
+  }
+  nav button:active {
+    transform: scale(0.97);
+  }
+  nav button .swatch {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--dot, #8fbf7f);
+    box-shadow: 0 0 8px var(--dot, #8fbf7f);
+    flex-shrink: 0;
+  }
+  nav button[aria-pressed="true"] {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-color: var(--dot, var(--accent));
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.35), inset 0 0 12px rgba(255, 255, 255, 0.04);
+  }
+  .hint {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: rgba(205, 200, 190, 0.58);
+    letter-spacing: 0.01em;
+    text-align: center;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+    transition: opacity 0.8s ease;
+  }
+  .hint.fade { opacity: 0.28; }
+
+  /* Subtle toast for lamp / mug interaction */
+  .toast {
+    position: fixed;
+    top: 76px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    z-index: 40;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(18, 20, 26, 0.82);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 680px) {
+    header { top: 16px; left: 16px; }
+    h1 { font-size: 18px; }
+    header p { font-size: 12px; margin-left: 19px; }
+    .links { top: 68px; left: 16px; right: auto; }
+    .links a { padding: 5px 10px; font-size: 12px; }
+    .readout {
+      bottom: 126px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+    }
+    .view-code-btn { align-self: flex-start; padding: 6px 12px; }
+    nav button { padding: 7px 10px; font-size: 12px; gap: 6px; }
+    .hint { font-size: 10px; }
+  }
 </style>
 </head>
 <body>
-<header><h1>Rudranil Goswami</h1><p>Full stack developer and AI engineer</p></header>
-<div class="links"><a href="https://github.com/rudra00434">GitHub</a><a href="https://linkedin.com/in/rudranil-goswami-a33340298">LinkedIn</a><a href="https://portfolio-me-ycdu.onrender.com">Portfolio</a></div>
-<nav></nav>
+
+<header>
+  <div class="title-row">
+    <span class="accent-dot" id="accentDot"></span>
+    <h1>Rudranil Goswami</h1>
+  </div>
+  <p>Full stack developer and AI engineer</p>
+</header>
+
+<div class="links">
+  <a href="https://github.com/rudra00434" target="_blank" rel="noopener noreferrer">
+    GitHub
+    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5"/></svg>
+  </a>
+  <a href="https://linkedin.com/in/rudranil-goswami-a33340298" target="_blank" rel="noopener noreferrer">
+    LinkedIn
+    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5"/></svg>
+  </a>
+  <a href="https://portfolio-me-ycdu.onrender.com" target="_blank" rel="noopener noreferrer">
+    Portfolio
+    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5"/></svg>
+  </a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="readout" id="readout" aria-live="polite">
+  <div class="readout-text">
+    <div class="readout-head">
+      <span class="readout-title" id="readoutTitle"></span>
+      <span class="readout-repo" id="readoutRepo"></span>
+    </div>
+    <p class="readout-desc" id="readoutDesc"></p>
+  </div>
+  <a class="view-code-btn" id="readoutLink" href="#" target="_blank" rel="noopener noreferrer">
+    View code ↗
+  </a>
+</div>
+
+<div class="dock-wrap">
+  <nav id="dock" aria-label="Portfolio projects"></nav>
+  <div class="hint" id="hint">Drag to orbit · Scroll to zoom · Click lamp to toggle · Keys 0–4</div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const projects=[
-['RansomwareShield','Ransomware_Shield','#e0705f','Detects ransomware in real time with a Random Forest ensemble, YARA rules, VirusTotal intelligence and an LLM threat explainer. Top 9 of 150+ at SIH 2025.'],
-['SoulPlayer','SoulPlayer','#5fb7c9','Streams music, podcasts and radio, with live listening rooms over WebSockets using Django Channels and Redis.'],
-['EcomCRM','EcomCRM','#d9a55b','E-commerce and CRM platform with live inventory, carts, order tracking, analytics and LangChain insights.'],
-['AI chatbot','CodeNova.Devs','#9d8bd6','A RAG chatbot with semantic search and conversation memory for grounded answers.']];
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const R=new THREE.WebGLRenderer({antialias:true});
-R.setPixelRatio(Math.min(devicePixelRatio,2));
-R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;
-R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
-document.body.prepend(R.domElement);
-const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,200);
-scene.background=new THREE.Color(0x16171a);scene.fog=new THREE.Fog(0x16171a,14,32);
-const col=h=>new THREE.Color(h).convertSRGBToLinear();
-const mat=(c,roughness,metalness=0)=>new THREE.MeshStandardMaterial({color:col(c),roughness,metalness});
+(() => {
+  'use strict';
 
-// studio softboxes, baked into reflections
-const env=new THREE.Scene();
-env.add(new THREE.Mesh(new THREE.BoxGeometry(30,30,30),new THREE.MeshBasicMaterial({color:0x151515,side:THREE.BackSide})));
-[[-9,8,4,6,'#fff1dd',4],[10,5,-2,5,'#cfe0ff',3],[0,13,0,9,'#ffffff',1.6]].forEach(([x,y,z,s,c,k])=>{
-  const p=new THREE.Mesh(new THREE.PlaneGeometry(s,s),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k)}));
-  p.position.set(x,y,z);p.lookAt(0,0,0);env.add(p);
-});
-scene.environment=new THREE.PMREMGenerator(R).fromScene(env,.04).texture;
+  // Exact verbatim projects data
+  const projects = [
+    ['RansomwareShield', 'Ransomware_Shield', '#e0705f', 'Detects ransomware in real time with a Random Forest ensemble, YARA rules, VirusTotal intelligence and an LLM threat explainer. Top 9 of 150+ at SIH 2025.'],
+    ['SoulPlayer', 'SoulPlayer', '#5fb7c9', 'Streams music, podcasts and radio, with live listening rooms over WebSockets using Django Channels and Redis.'],
+    ['EcomCRM', 'EcomCRM', '#d9a55b', 'E-commerce and CRM platform with live inventory, carts, order tracking, analytics and LangChain insights.'],
+    ['AI chatbot', 'CodeNova.Devs', '#9d8bd6', 'A RAG chatbot with semantic search and conversation memory for grounded answers.']
+  ];
 
-const sun=new THREE.DirectionalLight(0xfff0dc,1.5);
-sun.position.set(-5,9,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;
-Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8});
-scene.add(sun);
+  const OVERVIEW_COLOR = '#8fbf7f';
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
 
-function canvasTex(w,h){
-  const c=document.createElement('canvas');c.width=w;c.height=h;
-  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=R.capabilities.getMaxAnisotropy();
-  return [c.getContext('2d'),t];
-}
-// wooden desk
-const [wx,wood]=canvasTex(1024,1024);
-wx.fillStyle='#4a3426';wx.fillRect(0,0,1024,1024);
-for(let i=0;i<700;i++){
-  const y=Math.random()*1024,a=Math.random()*7;
-  wx.strokeStyle=Math.random()<.6?`rgba(25,14,8,${Math.random()*.35})`:`rgba(160,115,75,${Math.random()*.18})`;
-  wx.lineWidth=.5+Math.random()*3;wx.beginPath();
-  for(let x=0;x<=1024;x+=32)wx.lineTo(x,y+Math.sin(x*Math.PI/512+a)*6);
-  wx.stroke();
-}
-wood.wrapS=wood.wrapT=THREE.RepeatWrapping;wood.repeat.set(4,4);
-const desk=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({map:wood,roughness:.55}));
-desk.rotation.x=-Math.PI/2;desk.receiveShadow=true;scene.add(desk);
+  // Renderer
+  const R = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  R.outputEncoding = THREE.sRGBEncoding;
+  R.toneMapping = THREE.ACESFilmicToneMapping;
+  R.toneMappingExposure = 1.08;
+  R.shadowMap.enabled = true;
+  R.shadowMap.type = THREE.PCFSoftShadowMap;
+  document.body.prepend(R.domElement);
 
-function add(m,x,y,z,parent=scene){m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m}
-function slab(w,d,h,r,m){
-  const s=new THREE.Shape(),x=-w/2,y=-d/2,b=Math.min(.02,h/3);
-  s.moveTo(x+r,y);s.lineTo(-x-r,y);s.quadraticCurveTo(-x,y,-x,y+r);s.lineTo(-x,-y-r);s.quadraticCurveTo(-x,-y,-x-r,-y);
-  s.lineTo(x+r,-y);s.quadraticCurveTo(x,-y,x,-y-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
-  const g=new THREE.ExtrudeGeometry(s,{depth:h-2*b,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:3});
-  g.translate(0,0,b-h/2);g.rotateX(-Math.PI/2);
-  return new THREE.Mesh(g,m);
-}
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0e1014);
+  scene.fog = new THREE.Fog(0x0e1014, 15, 36);
 
-// laptop
-const alu=mat('#8b8e94',.36,.85),black=mat('#121316',.55,.2);
-add(slab(6,4.1,.18,.22,alu),0,.09,0);
-add(slab(5.45,1.9,.01,.06,black),0,.182,-.6);
-[[1,1,1,1,1,1,1,1,1,1,1,1,1,1.5],[1.5,1,1,1,1,1,1,1,1,1,1,1,1,1],[1.75,1,1,1,1,1,1,1,1,1,1,1,1.75],[2.25,1,1,1,1,1,1,1,1,1,1,2.25],[1,1,1,1.25,5,1.25,1,1,1,1]]
-.forEach((row,j)=>{let x=-2.65;row.forEach(k=>{const w=k*5.3/14.5;add(slab(w-.05,.31,.05,.04,black),x+w/2,.205,-1.33+j*.36);x+=w})});
-add(slab(2.3,1.35,.012,.08,mat('#7c7f85',.28,.8)),0,.184,1.15);
-add(new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,5,24),black),0,.2,-2).rotation.z=Math.PI/2;
-const lid=new THREE.Group();lid.position.set(0,.25,-2);scene.add(lid);
-add(slab(6,3.95,.1,.22,alu),0,.05,1.975,lid);
-add(new THREE.Mesh(new THREE.PlaneGeometry(5.9,3.84),black),0,-.002,1.975,lid).rotation.x=Math.PI/2;
-const [tx,tex]=canvasTex(1280,800);
-const screen=new THREE.Mesh(new THREE.PlaneGeometry(5.76,3.6),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));
-screen.rotation.x=Math.PI/2;screen.position.set(0,-.004,1.99);lid.add(screen);
-const glow=new THREE.PointLight(0xffffff,0,6);glow.position.set(0,1.5,-.9);scene.add(glow);
+  const cam = new THREE.PerspectiveCamera(34, 1, 0.1, 150);
 
-// coffee mug
-const mug=new THREE.Group();mug.position.set(4.3,0,.3);scene.add(mug);
-const ceramic=new THREE.MeshPhysicalMaterial({color:col('#d8d2c6'),roughness:.3,clearcoat:.8,side:THREE.DoubleSide});
-add(new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.48,0],[.55,.08],[.58,1.15],[.55,1.19],[.52,1.15],[.49,.15],[0,.12]].map(p=>new THREE.Vector2(...p)),64),ceramic),0,0,0,mug);
-add(new THREE.Mesh(new THREE.TorusGeometry(.32,.085,16,40,Math.PI),ceramic),.56,.62,0,mug).rotation.z=-Math.PI/2;
-add(new THREE.Mesh(new THREE.CircleGeometry(.5,48),mat('#2a160b',.12)),0,.96,0,mug).rotation.x=-Math.PI/2;
+  const col = h => new THREE.Color(h).convertSRGBToLinear();
+  const mat = (c, roughness, metalness = 0, extra = {}) =>
+    new THREE.MeshStandardMaterial(Object.assign({ color: col(c), roughness, metalness }, extra));
 
-// terminal on the screen
-let lines=[],color='#8fbf7f',shown=0,last=-1;
-const wrap=s=>s.match(/.{1,60}(\s|$)/g);
-function draw(){
-  tx.fillStyle='#0f1115';tx.fillRect(0,0,1280,800);
-  tx.fillStyle='#1c1f25';tx.fillRect(0,0,1280,56);
-  ['#e0705f','#d9a55b','#7fb56e'].forEach((c,i)=>{tx.fillStyle=c;tx.beginPath();tx.arc(34+i*30,28,9,0,7);tx.fill()});
-  let left=shown,y=128;
-  for(const l of lines){
-    const s=l.slice(0,left);
-    tx.font=(l[0]=='$'?'600':'400')+' 30px "IBM Plex Mono",monospace';
-    tx.fillStyle=l[0]=='$'?color:'#d9d6cf';tx.fillText(s,60,y);
-    if(left<=l.length){tx.fillRect(60+tx.measureText(s).width+4,y-26,16,32);break}
-    left-=l.length;y+=52;
+  // Procedural PMREM studio softboxes baked into reflections
+  const pmrem = new THREE.PMREMGenerator(R);
+  const envScene = new THREE.Scene();
+  envScene.add(new THREE.Mesh(
+    new THREE.BoxGeometry(30, 30, 30),
+    new THREE.MeshBasicMaterial({ color: 0x101216, side: THREE.BackSide })
+  ));
+  [
+    [-10, 9, 5, 7, '#ffe7c4', 4.2],
+    [11, 6, -3, 6, '#b7d4ff', 3.4],
+    [0, 13, 2, 10, '#ffffff', 1.8],
+    [-4, 4, -11, 8, '#ffd4a3', 1.4]
+  ].forEach(([x, y, z, s, c, k]) => {
+    const p = new THREE.Mesh(
+      new THREE.PlaneGeometry(s, s),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k) })
+    );
+    p.position.set(x, y, z);
+    p.lookAt(0, 0, 0);
+    envScene.add(p);
+  });
+  scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+  pmrem.dispose();
+
+  // Helpers
+  function canvasTex(w, h, repeatX = 1, repeatY = 1) {
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const t = new THREE.CanvasTexture(c);
+    t.encoding = THREE.sRGBEncoding;
+    t.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy());
+    if (repeatX > 1 || repeatY > 1) {
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(repeatX, repeatY);
+    }
+    return [c.getContext('2d'), t, c];
   }
-  tex.needsUpdate=true;
-}
-function type(next,c){lines=next;color=c;shown=calm?1e4:0;last=-1;glow.color.set(c)}
-type(['$ whoami','Rudranil Goswami, full stack developer and AI engineer',' ','$ ls projects/','RansomwareShield  SoulPlayer  EcomCRM  ai-chatbot-rag',' ','Pick a project below.'],'#8fbf7f');
-document.fonts.load('30px "IBM Plex Mono"').then(()=>last=-1);
 
-// camera and controls
-const goal={a:.42,e:.42,r:13},now={a:.9,e:.65,r:17};
-const nav=document.querySelector('nav'),link=document.createElement('a');
-link.style.alignSelf='center';link.hidden=true;link.textContent='View code';link.target='_blank';link.rel='noopener';
-projects.forEach(([name,repo,c,text])=>{
-  const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed','false');
-  b.onclick=()=>{
-    nav.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));
-    type(['$ cat '+repo+'/README.md',' ',...wrap(text)],c);
-    Object.assign(goal,{a:0,e:.3,r:11});
-    link.href='https://github.com/rudra00434/'+repo;link.hidden=false;
-  };
-  nav.append(b);
-});
-nav.append(link);
-let drag=null;const el=R.domElement,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-el.onpointerdown=e=>{drag=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)};
-el.onpointermove=e=>{if(!drag)return;goal.a=clamp(goal.a-(e.clientX-drag[0])*.006,-1.3,1.3);goal.e=clamp(goal.e+(e.clientY-drag[1])*.004,.12,1.15);drag=[e.clientX,e.clientY]};
-el.onpointerup=el.onpointercancel=()=>drag=null;
-el.addEventListener('wheel',e=>goal.r=clamp(goal.r+e.deltaY*.01,8,18),{passive:true});
-function resize(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
-addEventListener('resize',resize);resize();
+  function add(m, x, y, z, parent = scene, cast = true, receive = true) {
+    m.position.set(x, y, z);
+    m.castShadow = cast;
+    m.receiveShadow = receive;
+    parent.add(m);
+    return m;
+  }
 
-R.setAnimationLoop(ms=>{
-  const p=calm?1:clamp((ms-500)/2200,0,1),open=1-Math.pow(1-p,3);
-  lid.rotation.x=-1.84*open;
-  screen.material.color.setScalar(open);glow.intensity=.5*open;
-  if(!calm&&open>.9)shown+=1.2;
-  const n=Math.floor(shown);
-  if(n!==last){last=n;draw()}
-  for(const k in now)now[k]+=(goal[k]-now[k])*.05;
-  const a=now.a+(calm?0:Math.sin(ms/4000)*.03),d=now.r*Math.max(1,1.25/cam.aspect);
-  cam.position.set(d*Math.cos(now.e)*Math.sin(a),1.3+d*Math.sin(now.e),-.4+d*Math.cos(now.e)*Math.cos(a));
-  cam.lookAt(0,1.3,-.4);
-  scene.fog.near=d+3;scene.fog.far=d+22;
-  R.render(scene,cam);
-});
+  function slab(w, d, h, r, m) {
+    const s = new THREE.Shape(), x = -w / 2, y = -d / 2, b = Math.min(0.02, h / 3);
+    s.moveTo(x + r, y);
+    s.lineTo(-x - r, y);
+    s.quadraticCurveTo(-x, y, -x, y + r);
+    s.lineTo(-x, -y - r);
+    s.quadraticCurveTo(-x, -y, -x - r, -y);
+    s.lineTo(x + r, -y);
+    s.quadraticCurveTo(x, -y, x, -y - r);
+    s.lineTo(x, y + r);
+    s.quadraticCurveTo(x, y, x + r, y);
+    const g = new THREE.ExtrudeGeometry(s, {
+      depth: Math.max(0.002, h - 2 * b),
+      bevelThickness: b,
+      bevelSize: b,
+      bevelOffset: -b,
+      bevelSegments: 3
+    });
+    g.translate(0, 0, b - h / 2);
+    g.rotateX(-Math.PI / 2);
+    return new THREE.Mesh(g, m);
+  }
+
+  // Contact shadow alpha plane generator
+  const [, shadowTex] = canvasTex(128, 128);
+  {
+    const ctx = shadowTex.image.getContext('2d');
+    const g = ctx.createRadialGradient(64, 64, 6, 64, 64, 62);
+    g.addColorStop(0, 'rgba(0,0,0,0.68)');
+    g.addColorStop(0.55, 'rgba(0,0,0,0.32)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 128);
+    shadowTex.needsUpdate = true;
+  }
+  function addContactShadow(w, d, x, z, y = 0.002, opacity = 0.65) {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, d),
+      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity, depthWrite: false })
+    );
+    m.rotation.x = -Math.PI / 2;
+    m.position.set(x, y, z);
+    scene.add(m);
+    return m;
+  }
+
+  // Lights
+  const hemi = new THREE.HemisphereLight(0x8fa8d8, 0x261d17, 0.28);
+  scene.add(hemi);
+
+  const keyLight = new THREE.DirectionalLight(0xffe8cc, 1.35);
+  keyLight.position.set(-5.5, 9.5, 5.5);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.bias = -0.00035;
+  Object.assign(keyLight.shadow.camera, { left: -9, right: 9, top: 8, bottom: -8, near: 1, far: 28 });
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0xa8c8ff, 0.72);
+  rimLight.position.set(7.5, 5.5, -6.5);
+  scene.add(rimLight);
+
+  // Subtle dynamic screen glow
+  const screenGlow = new THREE.PointLight(0x8fbf7f, 0.55, 7.5, 1.8);
+  screenGlow.position.set(0, 1.85, -0.5);
+  scene.add(screenGlow);
+
+  // Architectural slatted walnut acoustic wall panel backdrop + dynamic LED bias glow
+  const wallGroup = new THREE.Group();
+  scene.add(wallGroup);
+  const backingMat = mat('#111216', 0.92, 0.05);
+  add(new THREE.Mesh(new THREE.PlaneGeometry(36, 16), backingMat), 0, 5.5, -6.05, wallGroup, false, true);
+
+  const [sx, slatTex] = canvasTex(256, 512);
+  sx.fillStyle = '#332319';
+  sx.fillRect(0, 0, 256, 512);
+  for (let i = 0; i < 160; i++) {
+    const x = Math.random() * 256;
+    sx.strokeStyle = Math.random() < 0.65 ? `rgba(18,10,6,${Math.random() * 0.4})` : `rgba(130,90,60,${Math.random() * 0.16})`;
+    sx.lineWidth = 0.8 + Math.random() * 2.2;
+    sx.beginPath();
+    sx.moveTo(x, 0);
+    sx.lineTo(x + (Math.random() - 0.5) * 6, 512);
+    sx.stroke();
+  }
+  const slatMat = new THREE.MeshStandardMaterial({ map: slatTex, roughness: 0.68, metalness: 0.05 });
+  const slatGeo = new THREE.BoxGeometry(0.28, 14, 0.16);
+  const slatCount = 52;
+  const slatMesh = new THREE.InstancedMesh(slatGeo, slatMat, slatCount);
+  const dummy = new THREE.Object3D();
+  for (let i = 0; i < slatCount; i++) {
+    dummy.position.set((i - (slatCount - 1) / 2) * 0.52, 5.5, -5.85);
+    dummy.updateMatrix();
+    slatMesh.setMatrixAt(i, dummy.matrix);
+  }
+  slatMesh.castShadow = true;
+  slatMesh.receiveShadow = true;
+  wallGroup.add(slatMesh);
+
+  // LED bias light strip behind the desk
+  const [bx, biasGradTex] = canvasTex(512, 256);
+  {
+    const g = bx.createRadialGradient(256, 250, 12, 256, 220, 250);
+    g.addColorStop(0, 'rgba(255,255,255,0.85)');
+    g.addColorStop(0.35, 'rgba(255,255,255,0.32)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    bx.fillStyle = g;
+    bx.fillRect(0, 0, 512, 256);
+    biasGradTex.needsUpdate = true;
+  }
+  const biasGlowMat = new THREE.MeshBasicMaterial({
+    map: biasGradTex,
+    color: new THREE.Color(OVERVIEW_COLOR),
+    transparent: true,
+    opacity: 0.42,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const biasWash = new THREE.Mesh(new THREE.PlaneGeometry(18, 7.2), biasGlowMat);
+  biasWash.position.set(0, 2.2, -5.72);
+  scene.add(biasWash);
+
+  const biasLight = new THREE.PointLight(OVERVIEW_COLOR, 0.85, 11, 1.6);
+  biasLight.position.set(0, 0.45, -4.85);
+  scene.add(biasLight);
+
+  const ledStripMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(OVERVIEW_COLOR) });
+  add(new THREE.Mesh(new THREE.BoxGeometry(11.6, 0.04, 0.04), ledStripMat), 0, 0.02, -4.95, scene, false, false);
+
+  // Dark Walnut Desk with chamfered front overhang
+  const [wx, woodTex] = canvasTex(1024, 1024, 2, 1);
+  const [wrx, woodRoughTex] = canvasTex(1024, 1024, 2, 1);
+  wx.fillStyle = '#3c2a1e';
+  wx.fillRect(0, 0, 1024, 1024);
+  wrx.fillStyle = '#999999';
+  wrx.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 820; i++) {
+    const y = Math.random() * 1024;
+    const amp = 4 + Math.random() * 8;
+    const phase = Math.random() * Math.PI * 2;
+    const dark = Math.random() < 0.62;
+    wx.strokeStyle = dark ? `rgba(18,10,5,${0.12 + Math.random() * 0.34})` : `rgba(135,96,62,${0.06 + Math.random() * 0.16})`;
+    wx.lineWidth = 0.6 + Math.random() * 3.2;
+    wx.beginPath();
+    for (let x = 0; x <= 1024; x += 32) {
+      wx.lineTo(x, y + Math.sin(x * Math.PI / 512 + phase) * amp);
+    }
+    wx.stroke();
+
+    wrx.strokeStyle = dark ? 'rgba(65,65,65,0.28)' : 'rgba(195,195,195,0.22)';
+    wrx.lineWidth = wx.lineWidth;
+    wrx.stroke();
+  }
+  const woodMat = new THREE.MeshStandardMaterial({
+    map: woodTex,
+    roughnessMap: woodRoughTex,
+    roughness: 0.58,
+    metalness: 0.04
+  });
+  // Desk top flush at y = 0
+  const deskSlab = add(slab(16.5, 9.6, 0.36, 0.18, woodMat), 0, -0.18, -0.45, scene, false, true);
+
+  // Subtle floor below desk
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(50, 50),
+    mat('#0c0d10', 0.95)
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -4.2;
+  scene.add(floor);
+
+  // Stitched dark felt/leather desk mat (y = 0 to 0.03)
+  const [mx, matTex] = canvasTex(1024, 512);
+  mx.fillStyle = '#1b1d22';
+  mx.fillRect(0, 0, 1024, 512);
+  for (let i = 0; i < 6500; i++) {
+    mx.fillStyle = Math.random() < 0.5 ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.09)';
+    mx.fillRect(Math.random() * 1024, Math.random() * 512, 2, 2);
+  }
+  // Stitched border
+  mx.strokeStyle = 'rgba(210, 200, 185, 0.22)';
+  mx.lineWidth = 3;
+  mx.setLineDash([12, 9]);
+  mx.strokeRect(22, 22, 980, 468);
+  const deskMat = add(
+    slab(9.2, 4.9, 0.03, 0.18, new THREE.MeshStandardMaterial({ map: matTex, roughness: 0.88, metalness: 0.02 })),
+    0.25, 0.015, 0.2, scene, false, true
+  );
+
+  // Brushed aluminum texture for laptop
+  const [ax, aluTex] = canvasTex(512, 512);
+  ax.fillStyle = '#8b8f96';
+  ax.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 1600; i++) {
+    const y = Math.random() * 512;
+    ax.strokeStyle = Math.random() < 0.5 ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.045)';
+    ax.lineWidth = 1;
+    ax.beginPath();
+    ax.moveTo(0, y);
+    ax.lineTo(512, y);
+    ax.stroke();
+  }
+  const aluMat = new THREE.MeshStandardMaterial({
+    map: aluTex,
+    roughness: 0.34,
+    metalness: 0.86
+  });
+  const blackMat = mat('#121317', 0.52, 0.24);
+  const darkMetal = mat('#22242a', 0.38, 0.82);
+
+  // HERO PRECISION LAPTOP (resting on desk mat at y = 0.03)
+  const laptop = new THREE.Group();
+  laptop.position.set(-0.35, 0, 0.05);
+  scene.add(laptop);
+  addContactShadow(6.6, 4.5, -0.35, 0.05, 0.031, 0.58);
+
+  // 4 rubber feet (y = 0.03 to 0.055)
+  [[-2.55, -1.55], [2.55, -1.55], [-2.55, 1.55], [2.55, 1.55]].forEach(([fx, fz]) => {
+    add(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.025, 20), blackMat), fx, 0.0425, fz, laptop);
+  });
+
+  // Unibody chassis (sits flush on feet: y = 0.055 to 0.235)
+  add(slab(6.0, 4.1, 0.18, 0.22, aluMat), 0, 0.145, 0, laptop);
+
+  // Side USB-C port slots (left & right)
+  [[-3.005, -0.95], [-3.005, -0.58], [3.005, -0.78]].forEach(([px, pz]) => {
+    add(new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.04, 0.2), blackMat), px, 0.15, pz, laptop, false, false);
+  });
+
+  // Perforated speaker grilles flanking keyboard
+  const [gx, grilleTex] = canvasTex(128, 512);
+  gx.fillStyle = '#7e8289';
+  gx.fillRect(0, 0, 128, 512);
+  gx.fillStyle = '#181a1f';
+  for (let y = 16; y < 496; y += 14) {
+    for (let x = 18; x < 112; x += 14) {
+      gx.beginPath();
+      gx.arc(x, y, 2.2, 0, Math.PI * 2);
+      gx.fill();
+    }
+  }
+  const grilleMat = new THREE.MeshStandardMaterial({ map: grilleTex, roughness: 0.5, metalness: 0.65 });
+  [-2.78, 2.78].forEach(sxPos => {
+    const g = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 1.8), grilleMat);
+    g.rotation.x = -Math.PI / 2;
+    g.position.set(sxPos, 0.237, -0.6);
+    laptop.add(g);
+  });
+
+  // Keyboard well + subtle backlit tint plane
+  add(slab(5.2, 1.94, 0.014, 0.06, blackMat), 0, 0.236, -0.6, laptop);
+  const kbdGlowMat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color(OVERVIEW_COLOR),
+    transparent: true,
+    opacity: 0.28
+  });
+  const kbdGlow = new THREE.Mesh(new THREE.PlaneGeometry(5.04, 1.78), kbdGlowMat);
+  kbdGlow.rotation.x = -Math.PI / 2;
+  kbdGlow.position.set(0, 0.244, -0.6);
+  laptop.add(kbdGlow);
+
+  // Individual beveled keycaps
+  const keyRows = [
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.4],
+    [1.4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1.65, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.75],
+    [2.1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.3],
+    [1, 1, 1, 1.25, 4.9, 1.25, 1, 1, 1, 1]
+  ];
+  keyRows.forEach((row, j) => {
+    let x = -2.52;
+    row.forEach(k => {
+      const w = k * 5.04 / 14.4;
+      add(slab(w - 0.045, 0.3, 0.042, 0.035, blackMat), x + w / 2, 0.262, -1.32 + j * 0.36, laptop, false, true);
+      x += w;
+    });
+  });
+
+  // Glass trackpad with subtle chamfered rim
+  add(slab(2.38, 1.38, 0.008, 0.09, darkMetal), 0, 0.236, 1.15, laptop, false, true);
+  add(slab(2.3, 1.3, 0.01, 0.075, mat('#747880', 0.22, 0.78)), 0, 0.239, 1.15, laptop, false, true);
+
+  // Hinge cylinder with metallic end rings
+  const hinge = add(new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.088, 4.9, 28), blackMat), 0, 0.255, -2.0, laptop);
+  hinge.rotation.z = Math.PI / 2;
+  [-2.42, 2.42].forEach(hx => {
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(0.093, 0.093, 0.08, 24), aluMat);
+    r.rotation.z = Math.PI / 2;
+    r.position.set(hx, 0.255, -2.0);
+    laptop.add(r);
+  });
+
+  // Laptop lid group (opens to -1.84 rad toward +Z viewer)
+  const lid = new THREE.Group();
+  lid.position.set(0, 0.295, -2.0);
+  laptop.add(lid);
+
+  add(slab(6.0, 3.95, 0.1, 0.22, aluMat), 0, 0.05, 1.975, lid);
+
+  // Glowing minimalist </> emblem on the outer lid back
+  const [ex, emblemTex] = canvasTex(512, 256);
+  ex.clearRect(0, 0, 512, 256);
+  ex.font = '600 116px "IBM Plex Mono", monospace';
+  ex.textAlign = 'center';
+  ex.textBaseline = 'middle';
+  ex.fillStyle = '#ffffff';
+  ex.fillText('</>', 256, 128);
+  const emblemMat = new THREE.MeshBasicMaterial({
+    map: emblemTex,
+    color: new THREE.Color(OVERVIEW_COLOR),
+    transparent: true,
+    opacity: 0.85
+  });
+  const emblem = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.75), emblemMat);
+  emblem.rotation.x = -Math.PI / 2;
+  emblem.rotation.z = Math.PI;
+  emblem.position.set(0, 0.104, 2.0);
+  lid.add(emblem);
+
+  // Inner bezel (z-fight safe offsets: bezel -0.002, screen -0.005, glass sheen -0.007)
+  const bezel = new THREE.Mesh(new THREE.PlaneGeometry(5.9, 3.84), blackMat);
+  bezel.rotation.x = Math.PI / 2;
+  bezel.position.set(0, -0.002, 1.975);
+  lid.add(bezel);
+
+  // Webcam pinhole + green LED dot
+  const camLens = new THREE.Mesh(new THREE.CircleGeometry(0.032, 16), mat('#1f2633', 0.15, 0.5));
+  camLens.rotation.x = Math.PI / 2;
+  camLens.position.set(0, -0.004, 3.81);
+  lid.add(camLens);
+  const camLed = new THREE.Mesh(new THREE.CircleGeometry(0.012, 12), new THREE.MeshBasicMaterial({ color: 0x4de07a }));
+  camLed.rotation.x = Math.PI / 2;
+  camLed.position.set(0.08, -0.004, 3.81);
+  lid.add(camLed);
+
+  // HiDPI 1920x1200 terminal screen canvas
+  const [tx, screenTex] = canvasTex(1920, 1200);
+  const screenMat = new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false });
+  const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(5.72, 3.575), screenMat);
+  screenMesh.rotation.x = Math.PI / 2;
+  screenMesh.position.set(0, -0.005, 1.96);
+  lid.add(screenMesh);
+
+  // Subtle glossy reflection sheen overlay on the screen glass
+  const [shx, sheenTex] = canvasTex(512, 512);
+  {
+    const g = shx.createLinearGradient(0, 0, 512, 512);
+    g.addColorStop(0, 'rgba(255,255,255,0.09)');
+    g.addColorStop(0.28, 'rgba(255,255,255,0.02)');
+    g.addColorStop(0.45, 'rgba(255,255,255,0)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    shx.fillStyle = g;
+    shx.fillRect(0, 0, 512, 512);
+    sheenTex.needsUpdate = true;
+  }
+  const sheen = new THREE.Mesh(
+    new THREE.PlaneGeometry(5.72, 3.575),
+    new THREE.MeshBasicMaterial({ map: sheenTex, transparent: true, opacity: 0.75, depthWrite: false })
+  );
+  sheen.rotation.x = Math.PI / 2;
+  sheen.position.set(0, -0.007, 1.96);
+  lid.add(sheen);
+
+  // Braided USB-C power cable curving from left port behind desk edge
+  const cableCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-3.36, 0.15, -0.9),
+    new THREE.Vector3(-3.95, 0.08, -1.05),
+    new THREE.Vector3(-4.45, 0.04, -1.85),
+    new THREE.Vector3(-4.6, 0.04, -3.5),
+    new THREE.Vector3(-4.5, -0.15, -5.2)
+  ]);
+  const cablePlug = add(new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.075, 0.12), darkMetal), -3.47, 0.15, -0.9, scene, true, true);
+  add(new THREE.Mesh(new THREE.TubeGeometry(cableCurve, 44, 0.032, 10, false), mat('#24262c', 0.85, 0.1)), 0, 0, 0, scene, true, false);
+
+  // Wireless Ergonomic Mouse on right side of desk mat (zero overlap)
+  const mouse = new THREE.Group();
+  mouse.position.set(3.85, 0.03, 0.9);
+  scene.add(mouse);
+  addContactShadow(0.9, 1.35, 3.85, 0.9, 0.031, 0.5);
+  const mouseBodyGeo = new THREE.SphereGeometry(0.42, 32, 20, 0, Math.PI * 2, 0, Math.PI / 2);
+  mouseBodyGeo.scale(0.86, 0.68, 1.48);
+  add(new THREE.Mesh(mouseBodyGeo, mat('#1b1d22', 0.36, 0.3)), 0, 0, 0, mouse);
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.16, 16), aluMat), 0, 0.27, -0.22, mouse).rotation.z = Math.PI / 2;
+  const mouseLed = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.012, 0.025), new THREE.MeshBasicMaterial({ color: OVERVIEW_COLOR }));
+  mouseLed.position.set(0, 0.21, -0.45);
+  mouse.add(mouseLed);
+
+  // Artisan Ceramic Coffee Mug on Cork Coaster (x: 5.05, z: -0.2)
+  const mugGroup = new THREE.Group();
+  mugGroup.position.set(5.05, 0, -0.2);
+  scene.add(mugGroup);
+  addContactShadow(1.5, 1.5, 5.05, -0.2, 0.002, 0.6);
+
+  const [cx, corkTex] = canvasTex(256, 256);
+  cx.fillStyle = '#8b6543';
+  cx.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 1400; i++) {
+    cx.fillStyle = Math.random() < 0.5 ? 'rgba(50,30,15,0.35)' : 'rgba(180,140,95,0.28)';
+    cx.fillRect(Math.random() * 256, Math.random() * 256, 3 + Math.random() * 4, 2 + Math.random() * 4);
+  }
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.68, 0.045, 40), new THREE.MeshStandardMaterial({ map: corkTex, roughness: 0.9 })), 0, 0.0225, 0, mugGroup);
+
+  const [mgx, mugTex] = canvasTex(256, 256);
+  mgx.fillStyle = '#d4cec2';
+  mgx.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 700; i++) {
+    mgx.fillStyle = 'rgba(70,60,50,0.22)';
+    mgx.fillRect(Math.random() * 256, Math.random() * 256, 1.8, 1.8);
+  }
+  const ceramicMat = new THREE.MeshPhysicalMaterial({
+    map: mugTex,
+    roughness: 0.34,
+    clearcoat: 0.65,
+    side: THREE.DoubleSide
+  });
+  const mugClickTarget = add(
+    new THREE.Mesh(
+      new THREE.LatheGeometry(
+        [[0, 0], [0.46, 0], [0.53, 0.08], [0.55, 1.12], [0.52, 1.17], [0.48, 1.12], [0.45, 0.14], [0, 0.11]].map(p => new THREE.Vector2(...p)),
+        56
+      ),
+      ceramicMat
+    ),
+    0, 0.045, 0, mugGroup
+  );
+  mugClickTarget.userData.interactive = 'mug';
+  const handle = add(new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.075, 16, 36, Math.PI), ceramicMat), 0.52, 0.62, 0, mugGroup);
+  handle.rotation.z = -Math.PI / 2;
+
+  // Espresso crema surface
+  const [ex2, cremaTex] = canvasTex(256, 256);
+  {
+    const g = ex2.createRadialGradient(128, 128, 8, 128, 128, 120);
+    g.addColorStop(0, '#c89b6e');
+    g.addColorStop(0.28, '#5a361d');
+    g.addColorStop(0.7, '#28150b');
+    g.addColorStop(1, '#1c0e07');
+    ex2.fillStyle = g;
+    ex2.fillRect(0, 0, 256, 256);
+    cremaTex.needsUpdate = true;
+  }
+  const coffeeSurf = new THREE.Mesh(
+    new THREE.CircleGeometry(0.47, 40),
+    new THREE.MeshStandardMaterial({ map: cremaTex, roughness: 0.14, metalness: 0.05 })
+  );
+  coffeeSurf.rotation.x = -Math.PI / 2;
+  coffeeSurf.position.set(0, 0.99, 0);
+  mugGroup.add(coffeeSurf);
+
+  // Rising steam wisps above the mug
+  const [, steamTex] = canvasTex(128, 128);
+  {
+    const ctx = steamTex.image.getContext('2d');
+    const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 60);
+    g.addColorStop(0, 'rgba(255,255,255,0.28)');
+    g.addColorStop(0.5, 'rgba(255,255,255,0.08)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 128);
+    steamTex.needsUpdate = true;
+  }
+  const steamWisps = [];
+  for (let i = 0; i < 6; i++) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: steamTex, transparent: true, opacity: 0.35, depthWrite: false
+    }));
+    sp.position.set(0, 1.15 + i * 0.28, 0);
+    sp.scale.set(0.45, 0.55, 1);
+    sp.userData = { offset: i / 6, drift: (i % 2 === 0 ? 1 : -1) * 0.12 };
+    mugGroup.add(sp);
+    steamWisps.push(sp);
+  }
+  let steamBoost = 0;
+
+  // Articulated Architect Desk Lamp (x: -5.3, z: -1.6) — INTERACTIVE
+  const lampGroup = new THREE.Group();
+  lampGroup.position.set(-5.3, 0, -1.6);
+  lampGroup.rotation.y = 0.55;
+  scene.add(lampGroup);
+  addContactShadow(1.85, 1.85, -5.3, -1.6, 0.002, 0.7);
+
+  const brassMat = mat('#c89d58', 0.26, 0.88);
+  const lampBodyMat = mat('#1d1f24', 0.45, 0.5);
+
+  const lampBase = add(new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.76, 0.16, 40), lampBodyMat), 0, 0.08, 0, lampGroup);
+  lampBase.userData.interactive = 'lamp';
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.22, 24), brassMat), 0, 0.22, 0, lampGroup);
+
+  const lowerArm = add(new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 2.35, 16), lampBodyMat), -0.35, 1.32, 0, lampGroup);
+  lowerArm.rotation.z = 0.28;
+  add(new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 20), brassMat), -0.68, 2.42, 0, lampGroup);
+
+  const upperArm = add(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 2.4, 16), lampBodyMat), 0.35, 2.95, 0, lampGroup);
+  upperArm.rotation.z = -1.12;
+  add(new THREE.Mesh(new THREE.SphereGeometry(0.09, 20, 20), brassMat), 1.4, 3.46, 0, lampGroup);
+
+  const shadePivot = new THREE.Group();
+  shadePivot.position.set(1.4, 3.46, 0);
+  shadePivot.rotation.z = -0.38;
+  lampGroup.add(shadePivot);
+
+  const shadeMesh = add(new THREE.Mesh(new THREE.ConeGeometry(0.58, 0.78, 36, 1, true), lampBodyMat), 0, -0.32, 0, shadePivot);
+  shadeMesh.material.side = THREE.DoubleSide;
+  shadeMesh.userData.interactive = 'lamp';
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 0.22, 24), brassMat), 0, 0.06, 0, shadePivot);
+
+  const bulbMat = new THREE.MeshBasicMaterial({ color: 0xffe4b8 });
+  const bulbMesh = new THREE.Mesh(new THREE.SphereGeometry(0.18, 20, 20), bulbMat);
+  bulbMesh.position.set(0, -0.45, 0);
+  bulbMesh.userData.interactive = 'lamp';
+  shadePivot.add(bulbMesh);
+
+  // Volumetric cone beam
+  const [vx, coneTex] = canvasTex(128, 256);
+  {
+    const g = vx.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0, 'rgba(255,224,172,0.22)');
+    g.addColorStop(0.55, 'rgba(255,224,172,0.06)');
+    g.addColorStop(1, 'rgba(255,224,172,0)');
+    vx.fillStyle = g;
+    vx.fillRect(0, 0, 128, 256);
+    coneTex.needsUpdate = true;
+  }
+  const coneMat = new THREE.MeshBasicMaterial({
+    map: coneTex,
+    transparent: true,
+    opacity: 0.72,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    side: THREE.DoubleSide
+  });
+  const coneBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 2.15, 3.9, 32, 1, true), coneMat);
+  coneBeam.position.set(0, -2.35, 0);
+  shadePivot.add(coneBeam);
+
+  // Real SpotLight from the lamp aimed toward the keyboard
+  const lampSpot = new THREE.SpotLight(0xffdfb0, 2.2, 13, 0.62, 0.65, 1.4);
+  lampSpot.position.set(-4.1, 3.15, -0.8);
+  lampSpot.target.position.set(-0.6, 0.2, 0.1);
+  lampSpot.castShadow = true;
+  lampSpot.shadow.mapSize.set(1024, 1024);
+  scene.add(lampSpot);
+  scene.add(lampSpot.target);
+
+  let lampOn = true;
+  let lampIntensityNow = 1;
+
+  // Fluted Ceramic Planter with Layered Succulent (x: 5.2, z: -2.5)
+  const plantGroup = new THREE.Group();
+  plantGroup.position.set(5.2, 0, -2.5);
+  scene.add(plantGroup);
+  addContactShadow(1.6, 1.6, 5.2, -2.5, 0.002, 0.62);
+
+  const potMat = mat('#cfc7b8', 0.58, 0.02);
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.48, 0.92, 24), potMat), 0, 0.46, 0, plantGroup);
+  // Subtle vertical ribs around pot
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    const rib = add(new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.025, 0.88, 8), potMat), Math.cos(a) * 0.55, 0.45, Math.sin(a) * 0.55, plantGroup);
+    rib.rotation.y = -a;
+  }
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.08, 24), mat('#2b211a', 0.96)), 0, 0.89, 0, plantGroup);
+
+  const leafMat1 = mat('#4e7552', 0.62);
+  const leafMat2 = mat('#648d61', 0.58);
+  const leafGeo = new THREE.SphereGeometry(0.18, 12, 10);
+  leafGeo.scale(0.68, 0.28, 1.75);
+  [[10, 0.34, 0.98, 0.42, leafMat1], [7, 0.22, 1.07, 0.72, leafMat2], [4, 0.1, 1.15, 1.08, leafMat2]].forEach(([n, r, y, tilt, lm], ring) => {
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + ring * 0.4;
+      const leaf = add(new THREE.Mesh(leafGeo, lm), Math.cos(a) * r, y, Math.sin(a) * r, plantGroup);
+      leaf.rotation.y = -a + Math.PI / 2;
+      leaf.rotation.x = -tilt;
+    }
+  });
+
+  // Closed Leather Notebook & Brushed Brass Pen (x: -4.7, z: 1.5)
+  const bookGroup = new THREE.Group();
+  bookGroup.position.set(-4.7, 0, 1.5);
+  bookGroup.rotation.y = 0.34;
+  scene.add(bookGroup);
+  addContactShadow(2.15, 2.75, -4.7, 1.5, 0.002, 0.6);
+
+  add(slab(1.75, 2.35, 0.22, 0.06, mat('#23252b', 0.78, 0.05)), 0, 0.11, 0, bookGroup);
+  add(new THREE.Mesh(new THREE.BoxGeometry(1.68, 0.16, 2.26), mat('#e3dccb', 0.85)), 0.04, 0.11, 0, bookGroup);
+  add(slab(1.75, 2.35, 0.04, 0.06, mat('#1f2127', 0.76, 0.06)), 0, 0.21, 0, bookGroup);
+  // Elastic strap band
+  add(new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.24, 2.37), mat('#111216', 0.82)), 0.56, 0.11, 0, bookGroup);
+
+  // Hexagonal brass pen resting diagonally
+  const pen = new THREE.Group();
+  pen.position.set(-0.08, 0.275, 0.08);
+  pen.rotation.set(0, -0.58, Math.PI / 2);
+  bookGroup.add(pen);
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 1.65, 6), brassMat), 0, 0, 0, pen);
+  add(new THREE.Mesh(new THREE.ConeGeometry(0.042, 0.22, 6), darkMetal), 0, -0.93, 0, pen).rotation.z = Math.PI;
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.14, 12), darkMetal), 0, 0.84, 0, pen);
+
+  // Minimalist Angled Phone Stand & Smartphone (x: 4.55, z: -1.35)
+  const phoneGroup = new THREE.Group();
+  phoneGroup.position.set(4.55, 0, -1.35);
+  phoneGroup.rotation.y = -0.45;
+  scene.add(phoneGroup);
+  addContactShadow(1.1, 1.1, 4.55, -1.35, 0.002, 0.58);
+
+  add(slab(0.76, 0.84, 0.04, 0.06, aluMat), 0, 0.02, 0, phoneGroup);
+  const standNeck = add(new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.78, 0.04), aluMat), 0, 0.38, -0.14, phoneGroup);
+  standNeck.rotation.x = -0.26;
+
+  const phoneBody = new THREE.Group();
+  phoneBody.position.set(0, 0.66, -0.02);
+  phoneBody.rotation.x = -0.26;
+  phoneGroup.add(phoneBody);
+  add(slab(0.78, 0.09, 1.56, 0.08, darkMetal), 0, 0, 0, phoneBody);
+
+  const [phx, phoneTex] = canvasTex(320, 640);
+  const phoneScreen = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.7, 1.44),
+    new THREE.MeshBasicMaterial({ map: phoneTex, toneMapped: false })
+  );
+  phoneScreen.position.set(0, 0, 0.048);
+  phoneBody.add(phoneScreen);
+
+  function drawPhoneScreen(title, accentHex, repoName) {
+    phx.fillStyle = '#0e1015';
+    phx.fillRect(0, 0, 320, 640);
+    // Accent glow bar
+    phx.fillStyle = accentHex;
+    phx.fillRect(28, 66, 264, 5);
+    // Top dot
+    phx.beginPath();
+    phx.arc(40, 42, 7, 0, Math.PI * 2);
+    phx.fill();
+    phx.fillStyle = '#a0a6b2';
+    phx.font = '600 18px "IBM Plex Mono", monospace';
+    phx.fillText('ONLINE', 58, 48);
+
+    phx.fillStyle = '#f2efe9';
+    phx.font = '600 28px "IBM Plex Sans", sans-serif';
+    phx.fillText(title, 28, 134);
+
+    phx.fillStyle = accentHex;
+    phx.font = '400 18px "IBM Plex Mono", monospace';
+    phx.fillText(repoName, 28, 168);
+
+    // Abstract minimalist bars
+    for (let i = 0; i < 6; i++) {
+      phx.fillStyle = i % 2 === 0 ? accentHex : 'rgba(255,255,255,0.12)';
+      phx.globalAlpha = i % 2 === 0 ? 0.55 : 0.7;
+      const w = 80 + ((i * 53) % 175);
+      phx.fillRect(28, 250 + i * 44, w, 14);
+    }
+    phx.globalAlpha = 1;
+    phx.fillStyle = 'rgba(255,255,255,0.28)';
+    phx.fillRect(110, 612, 100, 5);
+    phoneTex.needsUpdate = true;
+  }
+
+  // Floating Ambient Dust Motes
+  const dustCount = 130;
+  const dustPos = new Float32Array(dustCount * 3);
+  const dustSpeed = new Float32Array(dustCount);
+  for (let i = 0; i < dustCount; i++) {
+    dustPos[i * 3] = (Math.random() - 0.5) * 14;
+    dustPos[i * 3 + 1] = 0.25 + Math.random() * 5.2;
+    dustPos[i * 3 + 2] = (Math.random() - 0.5) * 8.5 - 1.0;
+    dustSpeed[i] = 0.001 + Math.random() * 0.0022;
+  }
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+  const dustMat = new THREE.PointsMaterial({
+    map: steamTex,
+    color: 0xffe9c8,
+    size: 0.14,
+    transparent: true,
+    opacity: 0.42,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+  const dustPoints = new THREE.Points(dustGeo, dustMat);
+  if (!calm) scene.add(dustPoints);
+
+  // Terminal state & drawing
+  let activeIndex = -1; // -1 = Overview
+  let lines = [];
+  let accentColor = OVERVIEW_COLOR;
+  let targetAccent = new THREE.Color(OVERVIEW_COLOR);
+  let shownChars = 0;
+
+  function safeWrap(text, maxLen = 58) {
+    if (!text || typeof text !== 'string') return [];
+    const words = text.split(/\s+/);
+    const out = [];
+    let cur = '';
+    for (const w of words) {
+      if (!cur) cur = w;
+      else if (cur.length + 1 + w.length <= maxLen) cur += ' ' + w;
+      else { out.push(cur); cur = w; }
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  function drawTerminal(tSec) {
+    const W = 1920, H = 1200;
+    // Background gradient
+    const bg = tx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#0d1016');
+    bg.addColorStop(1, '#12161f');
+    tx.fillStyle = bg;
+    tx.fillRect(0, 0, W, H);
+
+    // Subtle scanline texture
+    tx.fillStyle = 'rgba(255,255,255,0.014)';
+    for (let y = 84; y < H; y += 6) tx.fillRect(0, y, W, 2);
+
+    // Top macOS-style title bar chrome
+    tx.fillStyle = '#181c24';
+    tx.fillRect(0, 0, W, 82);
+    tx.fillStyle = 'rgba(255,255,255,0.07)';
+    tx.fillRect(0, 81, W, 2);
+
+    ['#e0705f', '#d9a55b', '#7fb56e'].forEach((c, i) => {
+      tx.fillStyle = c;
+      tx.beginPath();
+      tx.arc(48 + i * 42, 41, 13, 0, Math.PI * 2);
+      tx.fill();
+    });
+
+    tx.font = '400 26px "IBM Plex Mono", monospace';
+    tx.fillStyle = '#8b92a1';
+    tx.textAlign = 'center';
+    const titleStr = activeIndex === -1
+      ? 'rudranil@dev: ~/projects'
+      : `rudranil@dev: ~/projects/${projects[activeIndex][1]}`;
+    tx.fillText(titleStr, W / 2, 50);
+
+    // Top-right live status dot
+    tx.textAlign = 'right';
+    tx.fillStyle = '#a0a6b5';
+    tx.font = '400 22px "IBM Plex Mono", monospace';
+    tx.fillText('live', W - 76, 48);
+    tx.fillStyle = accentColor;
+    tx.beginPath();
+    tx.arc(W - 48, 41, 8 + Math.sin(tSec * 3.5) * 1.5, 0, Math.PI * 2);
+    tx.fill();
+    tx.textAlign = 'left';
+
+    // Terminal typing lines
+    let left = Math.floor(shownChars);
+    let y = 178;
+    const xPad = 88;
+    const lineH = 66;
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i];
+      const isCmd = l.startsWith('$');
+      const slice = l.slice(0, Math.max(0, left));
+      tx.font = (isCmd ? '600' : '400') + ' 40px "IBM Plex Mono", monospace';
+      tx.fillStyle = isCmd ? accentColor : '#e2dfd8';
+      tx.fillText(slice, xPad, y);
+
+      if (left <= l.length) {
+        if (calm || Math.floor(tSec * 2.4) % 2 === 0) {
+          const cw = tx.measureText(slice).width;
+          tx.fillStyle = accentColor;
+          tx.fillRect(xPad + cw + 6, y - 34, 22, 42);
+        }
+        break;
+      }
+      left -= l.length;
+      y += lineH;
+    }
+
+    // Lower-half live animated project-specific visual widget
+    const boxY = 675, boxH = 440, boxW = W - xPad * 2;
+    tx.fillStyle = 'rgba(255,255,255,0.025)';
+    tx.strokeStyle = 'rgba(255,255,255,0.09)';
+    tx.lineWidth = 2;
+    tx.beginPath();
+    tx.rect(xPad, boxY, boxW, boxH);
+    tx.fill();
+    tx.stroke();
+
+    // Accent corner bar
+    tx.fillStyle = accentColor;
+    tx.fillRect(xPad, boxY, 8, boxH);
+
+    if (activeIndex === -1) {
+      // Overview: clean minimal system info card
+      const rows = [
+        ['USER', 'rudranil'],
+        ['ROLE', 'Full stack developer & AI engineer'],
+        ['STATUS', 'online'],
+        ['PROJECTS', '4 repositories']
+      ];
+      rows.forEach(([k, v], i) => {
+        const ry = boxY + 95 + i * 86;
+        tx.font = '600 28px "IBM Plex Mono", monospace';
+        tx.fillStyle = accentColor;
+        tx.fillText(k, xPad + 54, ry);
+        tx.font = '400 32px "IBM Plex Mono", monospace';
+        tx.fillStyle = '#d9d5ce';
+        tx.fillText(v, xPad + 300, ry);
+      });
+      // Geometric pulse emblem on right side
+      const cx = xPad + boxW - 220, cy = boxY + boxH / 2;
+      for (let r = 0; r < 3; r++) {
+        tx.strokeStyle = accentColor;
+        tx.globalAlpha = 0.25 + 0.15 * Math.sin(tSec * 2 + r);
+        tx.lineWidth = 3;
+        tx.beginPath();
+        tx.arc(cx, cy, 52 + r * 38 + Math.sin(tSec * 1.6 + r) * 6, 0, Math.PI * 2);
+        tx.stroke();
+      }
+      tx.globalAlpha = 1;
+      tx.fillStyle = accentColor;
+      tx.beginPath();
+      tx.arc(cx, cy, 14, 0, Math.PI * 2);
+      tx.fill();
+    } else if (activeIndex === 0) {
+      // RansomwareShield: sweeping radar + YARA matrix grid
+      const cx = xPad + 230, cy = boxY + boxH / 2;
+      for (let r = 1; r <= 3; r++) {
+        tx.strokeStyle = accentColor;
+        tx.globalAlpha = 0.28;
+        tx.lineWidth = 2;
+        tx.beginPath();
+        tx.arc(cx, cy, r * 48, 0, Math.PI * 2);
+        tx.stroke();
+      }
+      const sweep = (tSec * 1.4) % (Math.PI * 2);
+      tx.globalAlpha = 0.75;
+      tx.beginPath();
+      tx.moveTo(cx, cy);
+      tx.arc(cx, cy, 144, sweep - 0.5, sweep);
+      tx.closePath();
+      tx.fillStyle = accentColor;
+      tx.fill();
+      tx.globalAlpha = 1;
+      // Matrix grid
+      for (let r = 0; r < 5; r++) {
+        for (let c = 0; c < 18; c++) {
+          const pulse = Math.sin(tSec * 3.1 + r * 0.9 + c * 0.6);
+          tx.fillStyle = accentColor;
+          tx.globalAlpha = 0.14 + Math.max(0, pulse) * 0.65;
+          tx.fillRect(xPad + 470 + c * 66, boxY + 86 + r * 60, 44, 34);
+        }
+      }
+      tx.globalAlpha = 1;
+    } else if (activeIndex === 1) {
+      // SoulPlayer: multi-bar audio equalizer + WebSocket nodes
+      const bars = 28;
+      for (let i = 0; i < bars; i++) {
+        const h = 42 + Math.abs(Math.sin(tSec * 3.8 + i * 0.42)) * 220 * (0.5 + 0.5 * Math.sin(tSec * 1.2 + i * 0.2));
+        tx.fillStyle = accentColor;
+        tx.globalAlpha = 0.4 + 0.5 * (h / 260);
+        tx.fillRect(xPad + 64 + i * 58, boxY + boxH - 80 - h, 34, h);
+      }
+      tx.globalAlpha = 1;
+    } else if (activeIndex === 2) {
+      // EcomCRM: minimalist sparkline curve + bar silhouettes
+      for (let i = 0; i < 12; i++) {
+        const bh = 60 + Math.abs(Math.sin(tSec * 1.4 + i * 0.55)) * 180;
+        tx.fillStyle = accentColor;
+        tx.globalAlpha = 0.22;
+        tx.fillRect(xPad + 86 + i * 134, boxY + boxH - 70 - bh, 82, bh);
+      }
+      tx.strokeStyle = accentColor;
+      tx.globalAlpha = 0.95;
+      tx.lineWidth = 6;
+      tx.beginPath();
+      for (let i = 0; i < 12; i++) {
+        const px = xPad + 127 + i * 134;
+        const py = boxY + 260 - Math.sin(tSec * 1.5 + i * 0.65) * 95;
+        if (i === 0) tx.moveTo(px, py);
+        else tx.lineTo(px, py);
+      }
+      tx.stroke();
+      tx.globalAlpha = 1;
+    } else if (activeIndex === 3) {
+      // AI chatbot: semantic vector node constellation
+      const pts = [];
+      for (let i = 0; i < 14; i++) {
+        pts.push([
+          xPad + 140 + ((i * 211) % (boxW - 280)) + Math.sin(tSec * 0.8 + i) * 24,
+          boxY + 75 + ((i * 137) % (boxH - 150)) + Math.cos(tSec * 0.7 + i) * 18
+        ]);
+      }
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const dx = pts[i][0] - pts[j][0], dy = pts[i][1] - pts[j][1];
+          const dist = Math.hypot(dx, dy);
+          if (dist < 420) {
+            tx.strokeStyle = accentColor;
+            tx.globalAlpha = (1 - dist / 420) * 0.55;
+            tx.lineWidth = 2.5;
+            tx.beginPath();
+            tx.moveTo(pts[i][0], pts[i][1]);
+            tx.lineTo(pts[j][0], pts[j][1]);
+            tx.stroke();
+          }
+        }
+      }
+      tx.globalAlpha = 1;
+      pts.forEach(([px, py], i) => {
+        tx.fillStyle = accentColor;
+        tx.beginPath();
+        tx.arc(px, py, 9 + Math.sin(tSec * 3 + i) * 3, 0, Math.PI * 2);
+        tx.fill();
+      });
+    }
+
+    screenTex.needsUpdate = true;
+  }
+
+  // UI elements
+  const dock = document.getElementById('dock');
+  const readout = document.getElementById('readout');
+  const readoutTitle = document.getElementById('readoutTitle');
+  const readoutRepo = document.getElementById('readoutRepo');
+  const readoutDesc = document.getElementById('readoutDesc');
+  const readoutLink = document.getElementById('readoutLink');
+  const toastEl = document.getElementById('toast');
+  const hintEl = document.getElementById('hint');
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  }
+
+  // Camera state
+  const goal = { a: 0.42, e: 0.36, r: 12.6 };
+  const now = { a: 0.85, e: 0.58, r: 16.5 };
+
+  function selectView(idx) {
+    activeIndex = idx;
+    const buttons = dock.querySelectorAll('button');
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === idx + 1 ? 'true' : 'false'));
+
+    if (idx === -1) {
+      accentColor = OVERVIEW_COLOR;
+      lines = [
+        '$ whoami',
+        'Rudranil Goswami, full stack developer and AI engineer',
+        ' ',
+        '$ ls projects/',
+        'RansomwareShield  SoulPlayer  EcomCRM  ai-chatbot-rag',
+        ' ',
+        'Pick a project below.'
+      ];
+      shownChars = calm ? 1e5 : 0;
+      Object.assign(goal, { a: 0.42, e: 0.36, r: 12.6 });
+      readout.classList.remove('visible');
+      drawPhoneScreen('Rudranil Goswami', OVERVIEW_COLOR, '~/projects');
+    } else {
+      const [name, repo, color, desc] = projects[idx];
+      accentColor = color;
+      lines = ['$ cat ' + repo + '/README.md', ' ', ...safeWrap(desc, 58)];
+      shownChars = calm ? 1e5 : 0;
+      Object.assign(goal, { a: 0.04, e: 0.27, r: 10.6 });
+      readoutTitle.textContent = name;
+      readoutRepo.textContent = repo;
+      readoutDesc.textContent = desc;
+      readoutLink.href = 'https://github.com/rudra00434/' + repo;
+      readoutLink.style.background = color;
+      readout.classList.add('visible');
+      drawPhoneScreen(name, color, repo);
+    }
+
+    targetAccent.set(accentColor);
+    document.documentElement.style.setProperty('--accent', accentColor);
+  }
+
+  // Build dock buttons: Overview + 4 projects
+  const ovBtn = document.createElement('button');
+  ovBtn.innerHTML = `<span class="swatch" style="--dot:${OVERVIEW_COLOR}"></span>Overview`;
+  ovBtn.onclick = () => selectView(-1);
+  dock.appendChild(ovBtn);
+
+  projects.forEach(([name, , color], idx) => {
+    const b = document.createElement('button');
+    b.innerHTML = `<span class="swatch" style="--dot:${color}"></span>${name}`;
+    b.style.setProperty('--dot', color);
+    b.onclick = () => selectView(idx);
+    dock.appendChild(b);
+  });
+
+  // Initial state
+  selectView(-1);
+  document.fonts.load('40px "IBM Plex Mono"').then(() => drawTerminal(0));
+
+  // Interactions: Orbit, Zoom, Double-click reset, Raycast lamp & mug
+  const el = R.domElement;
+  const raycaster = new THREE.Raycaster();
+  const pointerNdc = new THREE.Vector2();
+  const interactables = [lampBase, shadeMesh, bulbMesh, mugClickTarget];
+  let drag = null;
+  let moved = false;
+
+  function updatePointer(e) {
+    pointerNdc.x = (e.clientX / window.innerWidth) * 2 - 1;
+    pointerNdc.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  }
+
+  el.addEventListener('pointerdown', e => {
+    drag = [e.clientX, e.clientY];
+    moved = false;
+    el.setPointerCapture(e.pointerId);
+    el.classList.add('grabbing');
+    hintEl.classList.add('fade');
+  });
+
+  el.addEventListener('pointermove', e => {
+    updatePointer(e);
+    if (drag) {
+      const dx = e.clientX - drag[0], dy = e.clientY - drag[1];
+      if (Math.hypot(dx, dy) > 3) moved = true;
+      goal.a = clamp(goal.a - dx * 0.006, -1.5, 1.5);
+      goal.e = clamp(goal.e + dy * 0.0045, 0.1, 1.12);
+      drag = [e.clientX, e.clientY];
+      return;
+    }
+    raycaster.setFromCamera(pointerNdc, cam);
+    const hits = raycaster.intersectObjects(interactables, false);
+    el.classList.toggle('pointing', hits.length > 0);
+  });
+
+  function endPointer(e) {
+    if (drag && !moved) {
+      updatePointer(e);
+      raycaster.setFromCamera(pointerNdc, cam);
+      const hits = raycaster.intersectObjects(interactables, false);
+      if (hits.length > 0) {
+        const tag = hits[0].object.userData.interactive;
+        if (tag === 'lamp') {
+          lampOn = !lampOn;
+          showToast(lampOn ? 'Desk lamp: ON' : 'Desk lamp: OFF');
+        } else if (tag === 'mug') {
+          steamBoost = 1;
+          showToast('Fresh espresso');
+        }
+      }
+    }
+    drag = null;
+    el.classList.remove('grabbing');
+  }
+  el.addEventListener('pointerup', endPointer);
+  el.addEventListener('pointercancel', endPointer);
+
+  el.addEventListener('dblclick', () => {
+    Object.assign(goal, activeIndex === -1 ? { a: 0.42, e: 0.36, r: 12.6 } : { a: 0.04, e: 0.27, r: 10.6 });
+    showToast('Camera reset');
+  });
+
+  el.addEventListener('wheel', e => {
+    goal.r = clamp(goal.r + e.deltaY * 0.01, 7.5, 19);
+  }, { passive: true });
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', e => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    const k = e.key.toLowerCase();
+    if (k === '0' || k === 'escape') selectView(-1);
+    else if (k >= '1' && k <= '4') selectView(Number(k) - 1);
+    else if (k === 'l') {
+      lampOn = !lampOn;
+      showToast(lampOn ? 'Desk lamp: ON' : 'Desk lamp: OFF');
+    } else if (k === 'r') {
+      Object.assign(goal, activeIndex === -1 ? { a: 0.42, e: 0.36, r: 12.6 } : { a: 0.04, e: 0.27, r: 10.6 });
+      showToast('Camera reset');
+    }
+  });
+
+  function resize() {
+    R.setSize(window.innerWidth, window.innerHeight);
+    cam.aspect = window.innerWidth / window.innerHeight;
+    cam.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Animation loop
+  let prevMs = 0;
+  let lastTermDraw = 0;
+  R.setAnimationLoop(ms => {
+    const dt = Math.min(0.05, (ms - prevMs) / 1000 || 0.016);
+    prevMs = ms;
+    const tSec = ms * 0.001;
+
+    // Opening laptop sweep
+    const p = calm ? 1 : clamp((ms - 350) / 2100, 0, 1);
+    const open = 1 - Math.pow(1 - p, 3);
+    lid.rotation.x = -1.84 * open;
+    screenMat.color.setScalar(0.12 + 0.88 * open);
+
+    // Smoothly lerp dynamic accent lights & glow
+    screenGlow.color.lerp(targetAccent, 0.08);
+    screenGlow.intensity = (0.55 + (calm ? 0 : Math.sin(tSec * 2.2) * 0.08)) * open;
+    biasLight.color.lerp(targetAccent, 0.06);
+    biasGlowMat.color.lerp(targetAccent, 0.06);
+    ledStripMat.color.lerp(targetAccent, 0.06);
+    emblemMat.color.lerp(targetAccent, 0.06);
+    kbdGlowMat.color.lerp(targetAccent, 0.06);
+    mouseLed.material.color.lerp(targetAccent, 0.06);
+
+    // Desk lamp fade
+    lampIntensityNow = lerp(lampIntensityNow, lampOn ? 1 : 0, 0.1);
+    lampSpot.intensity = 2.2 * lampIntensityNow;
+    coneMat.opacity = 0.72 * lampIntensityNow;
+    bulbMat.color.setRGB(
+      lerp(0.22, 1.0, lampIntensityNow),
+      lerp(0.22, 0.89, lampIntensityNow),
+      lerp(0.22, 0.72, lampIntensityNow)
+    );
+
+    // Typing animation
+    if (!calm && open > 0.85) shownChars += 68 * dt;
+    if (ms - lastTermDraw > (calm ? 250 : 38)) {
+      drawTerminal(tSec);
+      lastTermDraw = ms;
+    }
+
+    // Steam wisps
+    if (!calm) {
+      steamBoost = Math.max(0, steamBoost - dt * 0.7);
+      steamWisps.forEach(sp => {
+        const phase = (tSec * (0.24 + steamBoost * 0.25) + sp.userData.offset) % 1;
+        sp.position.y = 1.08 + phase * 1.45;
+        sp.position.x = Math.sin(phase * Math.PI * 2 + sp.userData.offset * 6) * 0.16 + sp.userData.drift * phase;
+        sp.material.opacity = Math.sin(phase * Math.PI) * (0.34 + steamBoost * 0.26);
+        const s = 0.35 + phase * 0.55;
+        sp.scale.set(s, s * 1.2, 1);
+      });
+
+      // Dust motes drift
+      const posAttr = dustGeo.attributes.position;
+      for (let i = 0; i < dustCount; i++) {
+        let y = posAttr.getY(i) + dustSpeed[i] * (dt * 60);
+        if (y > 5.6) y = 0.25;
+        posAttr.setY(i, y);
+      }
+      posAttr.needsUpdate = true;
+    }
+
+    // Smooth camera orbit
+    for (const k in now) now[k] += (goal[k] - now[k]) * 0.055;
+    const idleA = calm ? 0 : Math.sin(tSec * 0.25) * 0.028;
+    const a = now.a + idleA;
+    const d = now.r * Math.max(1, 1.22 / cam.aspect);
+    cam.position.set(
+      d * Math.cos(now.e) * Math.sin(a),
+      1.25 + d * Math.sin(now.e),
+      -0.35 + d * Math.cos(now.e) * Math.cos(a)
+    );
+    cam.lookAt(0, 1.25, -0.35);
+    scene.fog.near = d + 4;
+    scene.fog.far = d + 24;
+
+    R.render(scene, cam);
+  });
+})();
 </script>
 </body>
 </html>
