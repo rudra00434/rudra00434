@@ -354,7 +354,7 @@ Multi-engine ML ensemble (Random Forest) combined with YARA rule matching and Vi
   }
 }}%%
 mindmap
-  root(("⚡ rudranil"))
+  root(("⚡ Rudranil"))
     Full Stack Development
       Spring Boot Microservices
         API Gateway
