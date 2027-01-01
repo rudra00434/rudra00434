@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://rudra00434.github.io/rudra00434/">
-    <img src="./hero-3d.svg" width="120%" alt="Rudranil Goswami: 3D project orbit">
+    <img src="./hero-3d.svg" width="100%" alt="Rudranil Goswami: 3D project orbit">
   </a>
 </div>
 
@@ -8,7 +8,7 @@
   <img
     src="./profile-3d-contrib/profile-night-rainbow.svg"
     alt="3D GitHub Contribution Graph"
-    width="1000"
+    width="900"
   />
 </div>
 <div align="center">
